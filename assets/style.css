@@ -254,3 +254,64 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
   .event-card h3{font-size:1.25rem}
   .hl-list,.game-grid,.sec-grid,.leave-grid{grid-template-columns:1fr}
 }
+
+/* ---- 스토어/트레일러 버튼, 인디 표 ---- */
+.g-links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.g-btn{display:inline-block;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid var(--accent,#107c10);color:#fff}
+.g-btn.store{background:var(--accent,#107c10)}
+.g-btn.trailer{background:transparent;border-color:#8a96a8;color:#e6ebf2}
+.g-btn:hover{filter:brightness(1.2)}
+.g-links.small{margin:4px 0}
+.g-links.small .g-btn{padding:3px 10px;font-size:.8rem}
+.indie-wrap{overflow-x:auto}
+.indie-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.indie-table th,.indie-table td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+.indie-table th{color:#9fb0c3;font-weight:600;white-space:nowrap}
+.indie-table .ir-d{white-space:nowrap;color:#9fb0c3}
+.indie-table .ir-note{display:block;color:#b5c0cf;font-size:.85rem}
+.picks{background:rgba(255,255,255,.04);padding:10px 14px;border-radius:10px;line-height:1.6}
+.sub{color:#9fb0c3}
+@media (max-width:640px){
+  .indie-table thead{display:none}
+  .indie-table,.indie-table tbody,.indie-table tr,.indie-table td{display:block;width:100%}
+  .indie-table tr{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .indie-table td{border:0;padding:2px 0}
+}
+
+/* ---- 내가 만드는 게임 ---- */
+.badge.dev{background:#f2c14e;color:#241a00}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:18px 0}
+.proj-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text)}
+.proj-card:hover{border-color:var(--green);text-decoration:none}
+.proj-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.proj-card .b{padding:14px 16px 18px}
+.proj-card h3{margin:8px 0 2px;font-size:1.3rem}
+.proj-card .tag,.proj-page .tag{color:var(--green);font-weight:700;margin:0 0 8px}
+.proj-card p{margin:6px 0;line-height:1.55}
+.proj-card .cta{color:var(--green);font-weight:800}
+.proj-card .badges,.proj-page .badges{display:flex;gap:6px;flex-wrap:wrap}
+.proj-page h1{margin:10px 0 4px;font-size:2rem}
+.proj-shot{margin:14px 0}
+.proj-shot img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.proj-shot figcaption{color:var(--muted);font-size:.85rem;margin-top:6px}
+.proj-page .lead{font-size:1.1rem;line-height:1.7}
+.proj-facts{display:grid;grid-template-columns:90px 1fr;gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.proj-facts dt{color:var(--muted);font-weight:700}
+.proj-facts dd{margin:0}
+.proj-points{line-height:1.8;padding-left:1.2em}
+.crumb{margin:14px 0 0}
+
+/* ---- 모바일: 내비게이션 줄바꿈 + 큰 배너 ---- */
+@media (max-width:640px){
+  .site-header .wrap{height:auto;min-height:52px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:6px}
+  .nav{flex-wrap:wrap;overflow:visible;gap:4px;flex:1 1 auto;justify-content:flex-end}
+  .nav a{padding:5px 9px;font-size:.88rem}
+  .hub-hero img{width:100%;height:auto}
+  .proj-grid{grid-template-columns:1fr}
+  .proj-facts{grid-template-columns:70px 1fr}
+}
+@media (max-width:640px){
+  .site-header .wrap{justify-content:center}
+  .site-header .brand{display:none}
+  .nav{justify-content:center;flex:1 1 100%}
+}
