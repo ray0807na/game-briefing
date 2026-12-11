@@ -422,3 +422,29 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 .ea-soon[hidden]{display:none}
 .xa-alert .ea-btns .xa-more{font-size:.78rem;padding:5px 10px}
 .xa-alert .ea-aimg{background:#111}
+
+/* ---- 헤더: 테크·게임 레이더 + 메뉴 8개 + 언어 전환, 잘림 없이 (2026-12-11) ---- */
+.site-header .wrap{width:min(1320px,100% - 32px);gap:12px}
+.site-header .brand{flex:0 0 auto}
+.site-header .brand-t{display:inline;white-space:nowrap}
+.site-header .nav{flex:0 1 auto;min-width:0;margin-left:auto;overflow:visible;flex-wrap:nowrap;gap:4px}
+.site-header .nav a{white-space:nowrap;padding:6px 10px}
+.site-header .lang-switch{margin-left:4px;flex:0 0 auto}
+@media (min-width:861px) and (max-width:1180px){
+  .site-header .nav a{padding:5px 7px;font-size:.86rem}
+  .site-header .nav{gap:2px}
+  .site-header .wrap{gap:8px}
+}
+@media (max-width:1180px){
+  .site-header .wrap{flex-wrap:wrap;height:auto;min-height:56px;row-gap:6px;padding-top:8px;padding-bottom:8px;justify-content:center}
+  .site-header .brand{display:flex}
+  .site-header .nav{flex:1 1 100%;order:3;margin-left:0;flex-wrap:wrap;justify-content:center;overflow:visible;gap:4px}
+  .site-header .nav a{padding:5px 9px;font-size:.9rem}
+  .site-header .lang-switch{margin-left:auto}
+}
+@media (max-width:640px){
+  .site-header .brand .logo{width:26px;height:26px;font-size:14px}
+  .site-header .brand{font-size:.98rem;gap:8px}
+  .site-header .lang-switch a{padding:4px 8px}
+  .site-header .nav a{padding:5px 8px;font-size:.88rem}
+}
