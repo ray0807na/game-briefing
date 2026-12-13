@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>마린포드 · 해군본부 오픈월드</title>
+  <script type="module" crossorigin src="./assets/index-CPEdnXBt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D9BnxbDQ.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="loader"><div class="ld-title">마린포드</div><div class="ld-sub">해군본부 · 초승달 만 · 오리스 광장</div><div class="bar"><i id="ldbar"></i></div><div id="ldtxt">불러오는 중…</div></div>
+  <div id="hud">
+    <div class="panel title"><div class="crest">M</div><div><div class="t1">마린포드</div><div class="t2">해군본부 오픈월드 탐험</div></div></div>
+    <div class="panel tools">
+      <div class="row"><span class="lbl">모드</span><button id="modeRobot" class="on">로봇 탐험</button><button id="modeDrone">자유 비행 드론 (F)</button></div>
+      <div class="row"><span class="lbl">시간대</span><button data-tod="noon" class="on">정오</button><button data-tod="sunset">석양</button><button data-tod="storm">결전 폭풍</button></div>
+      <div class="row"><span class="lbl">화면</span><button id="hideBtn">HUD 숨기기 (H)</button></div>
+    </div>
+    <div class="panel help" id="help">
+      <div class="hd"><span>조작법</span><button id="helpToggle">접기</button></div>
+      <div class="bd">
+        <div id="keysRobot"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동<br><kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프<br>마우스 드래그 시점 회전 · 휠 줌</div>
+        <div id="keysDrone" style="display:none"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 비행 · <kbd>Q</kbd><kbd>E</kbd> 하강/상승<br><kbd>Shift</kbd> 고속 · 드래그 시점 · 휠 속도</div>
+        <div><kbd>F</kbd> 드론 전환 · <kbd>1</kbd>~<kbd>6</kbd> 명소 이동 · <kbd>H</kbd> HUD</div>
+      </div>
+    </div>
+    <div class="panel tpbar" id="tpbar"></div>
+    <div class="panel coord" id="coord">—</div>
+    <div class="toast" id="toast"></div>
+  </div>
+</body>
+</html>
