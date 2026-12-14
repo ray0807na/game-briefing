@@ -560,3 +560,29 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 .deal-head .txt{position:static;padding:0;background:none}
 .deal-head h1{margin:0 0 4px}
 .deal-head p{margin:0;opacity:.85}
+
+/* 이번 주 출시·데모·베타 (/weekly/) */
+.wk-card .ea-aimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.wk-card h3{overflow-wrap:anywhere}
+.wk-xb{white-space:nowrap}
+.wk-xo{display:inline-block;min-width:1.6em;text-align:center;border-radius:6px;font-weight:800;padding:0 6px}
+.wk-xo.o{background:var(--green);color:#06210a}
+.wk-xo.x{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.badge.wk-pub{background:rgba(242,193,78,.14);color:var(--amber);border:1px solid rgba(242,193,78,.5)}
+.wk-day{font-size:1.12rem;margin:26px 0 6px;color:#d8f5d4}
+.wk-day small{color:var(--muted);font-weight:500;font-size:.85rem}
+.wk-table{min-width:860px}
+.wk-table td.wk-td-title{min-width:250px}
+.wk-tt{display:flex;gap:10px;align-items:flex-start}
+.wk-tt>div{min-width:0}
+.wk-thumb{flex:0 0 96px;width:96px;height:54px;object-fit:cover;border-radius:6px;display:block}
+.wk-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.wk-badges .badge{font-size:.72rem;padding:0 8px}
+.wk-td-x{text-align:center}
+.wk-td-time{white-space:nowrap}
+.wk-td-note{min-width:220px;font-size:.9rem}
+.wk-src{font-size:.8rem;opacity:.75;margin-top:3px}
+.wk-archive{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.wk-archive .chip{text-decoration:none;font-size:.86rem;padding:5px 12px}
+.wk-arch-l{font-weight:800;color:var(--muted);font-size:.9rem}
+.wk-notes ul{color:var(--muted);font-size:.92rem;padding-left:20px}
