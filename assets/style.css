@@ -467,3 +467,9 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 .fnd-table th,.fnd-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .fnd-table th{background:var(--card2);white-space:nowrap}
 .fnd-table tr:last-child td{border-bottom:0}
+/* 섹션 머리 이미지 · 표 힌트 */
+.sec-head{margin:10px 0 16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+.sec-head img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}
+.sec-head figcaption{font-size:.78rem;opacity:.7;padding:4px 10px}
+.tbl-hint{display:none;font-size:.85rem;opacity:.8;margin:6px 0 0}
+@media (max-width:760px){.tbl-hint{display:block}.sec-head img{aspect-ratio:16/9}}
