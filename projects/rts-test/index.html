@@ -16,12 +16,14 @@
 <meta name="twitter:image" content="https://ray0807na.github.io/game-briefing/assets/img/projects/rts.jpg">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="site-header"><div class="wrap">
+<header class="site-header"><div class="wrap hdr">
   <a class="brand" href="../../index.html"><span class="logo">🎮</span><span class="brand-t">테크·게임 레이더</span></a>
-  <nav class="nav"><a href="../../index.html">홈</a><a href="../../briefings/index.html">브리핑</a><a href="../../xbox-games/index.html">Xbox 게임</a><a href="../../epic-android/index.html">에픽·스팀·모바일</a><a href="../../nintendo-ps/index.html">닌텐도·PS</a><a href="../../intel/index.html">인텔</a><a href="../../hardware-ai/index.html">하드웨어·AI</a><a href="../../game-dev/index.html">게임 개발</a><a href="../../events/index.html">행사</a><a href="../../highlights/index.html">지난 소식</a><a href="../index.html" class="active">개발 중인 게임</a></nav>
-  <div class="lang-switch" role="group" aria-label="Language"><a href="index.html" lang="ko" hreflang="ko" class="on" aria-current="true">한국어</a><a href="../../en/projects/rts-test/index.html" lang="en" hreflang="en">English</a><a href="../../ja/projects/rts-test/index.html" lang="ja" hreflang="ja">日本語</a></div>
+  <div class="lang-switch" role="group" aria-label="Language"><a href="index.html" lang="ko" hreflang="ko" title="한국어" aria-label="한국어" class="on" aria-current="true">KO</a><a href="../../en/projects/rts-test/index.html" lang="en" hreflang="en" title="English" aria-label="English">EN</a><a href="../../ja/projects/rts-test/index.html" lang="ja" hreflang="ja" title="日本語" aria-label="日本語">JA</a></div>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="메뉴"><span></span><span></span><span></span></button>
+  <nav class="mnav" id="mainnav" aria-label="메뉴"><a class="mi" href="../../index.html">홈</a><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">브리핑<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../../briefings/index.html">오늘 브리핑</a><a href="../../highlights/index.html">지난 소식</a></div></div><div class="mg active"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">게임<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../../xbox-games/index.html">Xbox 게임</a><a href="../../epic-android/index.html">에픽·스팀·모바일</a><a href="../../nintendo-ps/index.html">닌텐도·PS</a><a href="../index.html" class="active" aria-current="page">개발 중인 게임</a><a href="../../events/index.html">행사</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">테크<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../../intel/index.html">인텔</a><a href="../../hardware-ai/index.html">하드웨어·AI</a><a href="../../game-dev/index.html">게임 개발</a></div></div></nav>
 </div></header>
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 개발 중인 게임</a></p>
@@ -41,5 +43,51 @@
 <footer class="site-footer"><div class="wrap">
   테크·게임 레이더 · 오전판 09:00 · 오후판 17:00 (KST)<br>🟡루머 표시는 공식 확인이 없는 소식입니다. 모든 항목에 원문 출처 링크를 답니다.
 </div></footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header'),tg=h.querySelector('.nav-toggle'),groups=[].slice.call(h.querySelectorAll('.mg'));
+  function closeAll(except){groups.forEach(function(g){if(g!==except){g.classList.remove('open');g.querySelector('.mg-btn').setAttribute('aria-expanded','false')}})}
+  function closeMenu(){closeAll();h.classList.remove('nav-open');tg.setAttribute('aria-expanded','false')}
+  groups.forEach(function(g){var b=g.querySelector('.mg-btn');
+    function setOpen(o){g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+    g.addEventListener('focusin',function(){if(!g.classList.contains('open')){closeAll(g);setOpen(true);g._fi=Date.now()}});
+    g.addEventListener('focusout',function(e){if(!e.relatedTarget||!g.contains(e.relatedTarget))setOpen(false)});
+    b.addEventListener('click',function(e){e.stopPropagation();if(g._fi&&Date.now()-g._fi<500){g._fi=0;return}var o=!g.classList.contains('open');closeAll(g);setOpen(o)});
+    g.addEventListener('mouseleave',function(){if(matchMedia('(min-width:761px)').matches)setOpen(false)});
+  });
+  tg.addEventListener('click',function(e){e.stopPropagation();var o=!h.classList.contains('nav-open');h.classList.toggle('nav-open',o);tg.setAttribute('aria-expanded',o);if(!o)closeAll()});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))closeMenu();else if(e.target.closest('.mg-menu a,.mi'))closeMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var f=document.activeElement,g=f&&f.closest?f.closest('.mg'):null;closeMenu();if(g&&g.contains(f))g.querySelector('.mg-btn').focus()}});
+  h.addEventListener('focusout',function(e){if(e.relatedTarget&&!h.contains(e.relatedTarget))closeMenu()});
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.tabbar[data-tabs]');if(!bar)return;
+  var tabs=[].slice.call(bar.querySelectorAll('a[data-tab]')),panels=[].slice.call(document.querySelectorAll('.tab-panel'));
+  if(!tabs.length||!panels.length)return;
+  document.documentElement.classList.add('tabs-on');
+  function show(id){
+    panels.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-tab')===id)});
+    tabs.forEach(function(a){var on=a.getAttribute('data-tab')===id;a.classList.toggle('active',on);a.setAttribute('aria-selected',on?'true':'false');
+      if(on&&bar.scrollWidth>bar.clientWidth){bar.scrollLeft=Math.max(0,a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2)}});
+  }
+  function fromHash(fix){
+    var h=location.hash.slice(1),el=null;try{h=decodeURIComponent(h)}catch(e){}
+    if(h)el=document.getElementById(h);
+    var p=el&&el.closest?el.closest('.tab-panel'):null;
+    show(p?p.getAttribute('data-tab'):tabs[0].getAttribute('data-tab'));
+    if(el&&p&&fix)el.scrollIntoView();
+  }
+  tabs.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();var id=a.getAttribute('data-tab');show(id);
+    try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}
+    var pn=document.querySelector('.tab-panel.on');
+    if(pn){var d=pn.getBoundingClientRect().top-(bar.getBoundingClientRect().bottom+8);if(d<0)window.scrollBy(0,d)}
+  })});
+  window.addEventListener('hashchange',function(){fromHash(true)});
+  fromHash(true);
+})();
+</script>
 </body>
 </html>

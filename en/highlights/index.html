@@ -16,12 +16,14 @@
 <meta name="twitter:image" content="https://ray0807na.github.io/game-briefing/assets/img/hero_hub.jpg">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="site-header"><div class="wrap">
+<header class="site-header"><div class="wrap hdr">
   <a class="brand" href="../index.html"><span class="logo">🎮</span><span class="brand-t">Tech &amp; Game Radar</span></a>
-  <nav class="nav"><a href="../index.html">Home</a><a href="../briefings/index.html">Briefings</a><a href="../xbox-games/index.html">Xbox Games</a><a href="../epic-android/index.html">Epic · Steam · Mobile</a><a href="../nintendo-ps/index.html">Nintendo · PS</a><a href="../intel/index.html">Intel</a><a href="../hardware-ai/index.html">Hardware &amp; AI</a><a href="../game-dev/index.html">Game Dev</a><a href="../events/index.html">Events</a><a href="index.html" class="active">Past news</a><a href="../projects/index.html">In Development</a></nav>
-  <div class="lang-switch" role="group" aria-label="Language"><a href="../../highlights/index.html" lang="ko" hreflang="ko">한국어</a><a href="index.html" lang="en" hreflang="en" class="on" aria-current="true">English</a><a href="../../ja/highlights/index.html" lang="ja" hreflang="ja">日本語</a></div>
+  <div class="lang-switch" role="group" aria-label="Language"><a href="../../highlights/index.html" lang="ko" hreflang="ko" title="한국어" aria-label="한국어">KO</a><a href="index.html" lang="en" hreflang="en" title="English" aria-label="English" class="on" aria-current="true">EN</a><a href="../../ja/highlights/index.html" lang="ja" hreflang="ja" title="日本語" aria-label="日本語">JA</a></div>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="mnav" id="mainnav" aria-label="Menu"><a class="mi" href="../index.html">Home</a><div class="mg active"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Briefings<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../briefings/index.html">Today&#x27;s briefing</a><a href="index.html" class="active" aria-current="page">Past news</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Games<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../xbox-games/index.html">Xbox Games</a><a href="../epic-android/index.html">Epic · Steam · Mobile</a><a href="../nintendo-ps/index.html">Nintendo · PS</a><a href="../projects/index.html">In Development</a><a href="../events/index.html">Events</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Tech<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../intel/index.html">Intel</a><a href="../hardware-ai/index.html">Hardware &amp; AI</a><a href="../game-dev/index.html">Game Dev</a></div></div></nav>
 </div></header>
 <main class="wrap">
 <header class="page-head">
@@ -34,8 +36,8 @@
   <div><b>15</b><span>🟡 Still unconfirmed</span></div>
   <div><b>4</b><span>Rumors dropped as wrong</span></div>
 </div>
-<div class="filters"><a class="chip" href="#xbox">🟢 Xbox · Game Pass <b>15</b></a><a class="chip" href="#action">⚔️ Action Games <b>12</b></a><a class="chip" href="#korean">🇰🇷 Korean Games <b>11</b></a><a class="chip" href="#devtools">🛠️ Dev tools <b>8</b></a><a class="chip" href="#intel">🔵 Intel <b>19</b></a><a class="chip" href="#hardware">🖥️ Other Hardware <b>6</b></a></div>
-<h2 class="section-title" id="xbox">🟢 Xbox · Game Pass</h2><ul class="hl-list"><li class="hl-item">
+<div class="tabbar" data-tabs role="group" aria-label="Jump to"><a class="chip active" href="#xbox" data-tab="xbox" role="tab">🟢 Xbox · Game Pass <b>15</b></a><a class="chip" href="#action" data-tab="action" role="tab">⚔️ Action Games <b>12</b></a><a class="chip" href="#korean" data-tab="korean" role="tab">🇰🇷 Korean Games <b>11</b></a><a class="chip" href="#devtools" data-tab="devtools" role="tab">🛠️ Dev tools <b>8</b></a><a class="chip" href="#intel" data-tab="intel" role="tab">🔵 Intel <b>19</b></a><a class="chip" href="#hardware" data-tab="hardware" role="tab">🖥️ Other Hardware <b>6</b></a></div>
+<div class="tab-panel on" data-tab="xbox"><h2 class="section-title" id="xbox">🟢 Xbox · Game Pass</h2><ul class="hl-list"><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.10 (Thu)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Schedule I launches in Xbox Game Preview + Game Pass Day One</div><div class="src">Sources: <a href="https://www.xbox.com/games/store/schedule-i-game-preview/9NJ383M4K6ZL" target="_blank" rel="noopener noreferrer">Xbox Store</a> · <a href="https://www.thexboxhub.com/schedule-i-arrives-on-xbox-with-a-day-one-game-pass-deal/" target="_blank" rel="noopener noreferrer">TheXboxHub</a></div>
 </li><li class="hl-item">
@@ -80,7 +82,7 @@
 </li><li class="hl-item rumor-block">
   <div class="hl-meta"><span class="badge rumor">🟡 Rumor (unconfirmed)</span><span>First reported 2026.12.1 (Tue)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Xbox Elite Series 3 prototype leaks keep appearing (not yet announced; reports say it isn&#x27;t cancelled)</div><div class="src">Sources: <a href="https://www.purexbox.com/news/2026/11/xbox-elite-series-3-controller-leaks-again-but-will-it-be-announced-before-the-end-of-2026" target="_blank" rel="noopener noreferrer">Pure Xbox</a> · <a href="https://twistedvoxel.com/xbox-elite-series-3-controller-not-canceled/" target="_blank" rel="noopener noreferrer">Twisted Voxel</a></div>
-</li></ul><h2 class="section-title" id="action">⚔️ Action Games</h2><ul class="hl-list"><li class="hl-item">
+</li></ul></div><div class="tab-panel" data-tab="action"><h2 class="section-title" id="action">⚔️ Action Games</h2><ul class="hl-list"><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.10 (Thu)</span><span class="by">· New Bot</span></div>
   <div class="hl-title">Salt and Sacrilege announced: multiplatform incl. Xbox in 2027 (parry-focused 2D soulslike)</div><div class="src">Sources: <a href="https://www.gematsu.com/2026/12/salt-and-sacrilege-announced-for-ps5-xbox-series-switch-2-switch-and-pc" target="_blank" rel="noopener noreferrer">Gematsu</a></div>
 </li><li class="hl-item">
@@ -116,7 +118,7 @@
 </li><li class="hl-item rumor-block">
   <div class="hl-meta"><span class="badge rumor">🟡 Rumor (unconfirmed)</span><span>First reported 2026.12.6 (Sun)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Theory that &#x27;SOUL&#x27; is tied to Ken Levine&#x27;s &#x27;Judas&#x27; (reported before TGA)</div><div class="src">Sources: <a href="https://checkpointgaming.net/news/2026/12/the-game-awards-2026-predictions-the-witcher-4-judas-and-more/" target="_blank" rel="noopener noreferrer">Checkpoint Gaming</a></div>
-</li></ul><h2 class="section-title" id="korean">🇰🇷 Korean Games</h2><ul class="hl-list"><li class="hl-item">
+</li></ul></div><div class="tab-panel" data-tab="korean"><h2 class="section-title" id="korean">🇰🇷 Korean Games</h2><ul class="hl-list"><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.10 (Thu)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Pearl Abyss&#x27; &#x27;Dokkaebi&#x27; gameplay reveal on 12/16 at 23:00 KST</div><div class="src">Sources: <a href="https://www.yna.co.kr/view/AKR20261210033100017" target="_blank" rel="noopener noreferrer">Yonhap News</a> · <a href="https://www.gematsu.com/2026/12/new-dokev-gameplay-to-premiere-on-december-16-teaser-trailer" target="_blank" rel="noopener noreferrer">Gematsu</a></div>
 </li><li class="hl-item">
@@ -149,7 +151,7 @@
 </li><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.1 (Tue)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Krafton invests 527 billion won in AI data centers and GPUs</div><div class="src">Sources: <a href="https://www.yna.co.kr/view/AKR20261201146651008" target="_blank" rel="noopener noreferrer">Yonhap News</a></div>
-</li></ul><h2 class="section-title" id="devtools">🛠️ Dev tools</h2><ul class="hl-list"><li class="hl-item">
+</li></ul></div><div class="tab-panel" data-tab="devtools"><h2 class="section-title" id="devtools">🛠️ Dev tools</h2><ul class="hl-list"><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.9 (Wed)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Inside Unreal: Year in Review 2026 live (12/11 04:00 KST)</div><div class="src">Sources: <a href="https://forums.unrealengine.com/t/inside-unreal-year-in-review-2026/2878449" target="_blank" rel="noopener noreferrer">Epic forums</a></div>
 </li><li class="hl-item">
@@ -173,7 +175,7 @@
 </li><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.1 (Tue)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">UEFN NPC dialogue switched to a fine-tuned Gemma 4 model</div><div class="src">Sources: <a href="https://forums.unrealengine.com/t/introducing-a-new-language-model-for-conversations-that-reduces-latency-and-makes-npc-dialogue-more-natural/2875206" target="_blank" rel="noopener noreferrer">Unreal forums</a></div>
-</li></ul><h2 class="section-title" id="intel">🔵 Intel</h2><ul class="hl-list"><li class="hl-item">
+</li></ul></div><div class="tab-panel" data-tab="intel"><h2 class="section-title" id="intel">🔵 Intel</h2><ul class="hl-list"><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.10 (Thu)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Nova Lake CPU tile on Intel 18A-P, I/O tile on Intel 3</div><div class="src">Sources: <a href="https://www.investing.com/news/transcripts/intel-at-10th-annual-wells-fargo-tmt-summit-supply-drives-growth-93CH-5074502" target="_blank" rel="noopener noreferrer">Investing.com</a></div>
 </li><li class="hl-item">
@@ -230,7 +232,7 @@
 </li><li class="hl-item rumor-block">
   <div class="hl-meta"><span class="badge rumor">🟡 Rumor (unconfirmed)</span><span>First reported 2026.12.1 (Tue)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">Lenovo Legion Z990 system leaks · rumor of a Nova Lake board PCB shortage</div><div class="src">Sources: <a href="https://videocardz.com/newz/lenovo-legion-z990-motherboard-leaks-out-nova-lake-desktop-pcs-are-already-in-testing" target="_blank" rel="noopener noreferrer">VideoCardz</a> · <a href="https://www.club386.com/intel-nova-lake-motherboard-shortage-rumour/" target="_blank" rel="noopener noreferrer">Club386</a></div>
-</li></ul><h2 class="section-title" id="hardware">🖥️ Other Hardware</h2><ul class="hl-list"><li class="hl-item">
+</li></ul></div><div class="tab-panel" data-tab="hardware"><h2 class="section-title" id="hardware">🖥️ Other Hardware</h2><ul class="hl-list"><li class="hl-item">
   <div class="hl-meta"><span class="badge fact">Fact</span><span>First reported 2026.12.10 (Thu)</span><span class="by">· New Bot</span></div>
   <div class="hl-title">Samsung and SK hynix to show HBM and AI memory at CES 2027 (1/6–9)</div><div class="src">Sources: <a href="https://en.yna.co.kr/view/AEN20261209006000320" target="_blank" rel="noopener noreferrer">Yonhap News (English)</a></div>
 </li><li class="hl-item">
@@ -248,10 +250,56 @@
 </li><li class="hl-item rumor-block">
   <div class="hl-meta"><span class="badge rumor">🟡 Rumor (unconfirmed)</span><span>First reported 2026.12.1 (Tue)</span><span class="by">· Grok Bot</span></div>
   <div class="hl-title">SK hynix reportedly pushing to start construction this year on a DRAM fab near Intel&#x27;s Ohio site</div><div class="src">Sources: <a href="https://www.trendforce.com/news/2026/12/01/news-sk-hynix-reportedly-eyes-year-end-ohio-dram-fab-start-tax-credit-deadline-intels-site-and-rivalry-with-micron-in-play/" target="_blank" rel="noopener noreferrer">TrendForce</a></div>
-</li></ul>
+</li></ul></div>
 </main>
 <footer class="site-footer"><div class="wrap">
   Tech &amp; Game Radar · AM edition 09:00 · PM edition 17:00 (KST)<br>🟡 Rumor marks news without official confirmation. Every item links to its original source.
 </div></footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header'),tg=h.querySelector('.nav-toggle'),groups=[].slice.call(h.querySelectorAll('.mg'));
+  function closeAll(except){groups.forEach(function(g){if(g!==except){g.classList.remove('open');g.querySelector('.mg-btn').setAttribute('aria-expanded','false')}})}
+  function closeMenu(){closeAll();h.classList.remove('nav-open');tg.setAttribute('aria-expanded','false')}
+  groups.forEach(function(g){var b=g.querySelector('.mg-btn');
+    function setOpen(o){g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+    g.addEventListener('focusin',function(){if(!g.classList.contains('open')){closeAll(g);setOpen(true);g._fi=Date.now()}});
+    g.addEventListener('focusout',function(e){if(!e.relatedTarget||!g.contains(e.relatedTarget))setOpen(false)});
+    b.addEventListener('click',function(e){e.stopPropagation();if(g._fi&&Date.now()-g._fi<500){g._fi=0;return}var o=!g.classList.contains('open');closeAll(g);setOpen(o)});
+    g.addEventListener('mouseleave',function(){if(matchMedia('(min-width:761px)').matches)setOpen(false)});
+  });
+  tg.addEventListener('click',function(e){e.stopPropagation();var o=!h.classList.contains('nav-open');h.classList.toggle('nav-open',o);tg.setAttribute('aria-expanded',o);if(!o)closeAll()});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))closeMenu();else if(e.target.closest('.mg-menu a,.mi'))closeMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var f=document.activeElement,g=f&&f.closest?f.closest('.mg'):null;closeMenu();if(g&&g.contains(f))g.querySelector('.mg-btn').focus()}});
+  h.addEventListener('focusout',function(e){if(e.relatedTarget&&!h.contains(e.relatedTarget))closeMenu()});
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.tabbar[data-tabs]');if(!bar)return;
+  var tabs=[].slice.call(bar.querySelectorAll('a[data-tab]')),panels=[].slice.call(document.querySelectorAll('.tab-panel'));
+  if(!tabs.length||!panels.length)return;
+  document.documentElement.classList.add('tabs-on');
+  function show(id){
+    panels.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-tab')===id)});
+    tabs.forEach(function(a){var on=a.getAttribute('data-tab')===id;a.classList.toggle('active',on);a.setAttribute('aria-selected',on?'true':'false');
+      if(on&&bar.scrollWidth>bar.clientWidth){bar.scrollLeft=Math.max(0,a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2)}});
+  }
+  function fromHash(fix){
+    var h=location.hash.slice(1),el=null;try{h=decodeURIComponent(h)}catch(e){}
+    if(h)el=document.getElementById(h);
+    var p=el&&el.closest?el.closest('.tab-panel'):null;
+    show(p?p.getAttribute('data-tab'):tabs[0].getAttribute('data-tab'));
+    if(el&&p&&fix)el.scrollIntoView();
+  }
+  tabs.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();var id=a.getAttribute('data-tab');show(id);
+    try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}
+    var pn=document.querySelector('.tab-panel.on');
+    if(pn){var d=pn.getBoundingClientRect().top-(bar.getBoundingClientRect().bottom+8);if(d<0)window.scrollBy(0,d)}
+  })});
+  window.addEventListener('hashchange',function(){fromHash(true)});
+  fromHash(true);
+})();
+</script>
 </body>
 </html>

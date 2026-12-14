@@ -16,12 +16,14 @@
 <meta name="twitter:image" content="https://ray0807na.github.io/game-briefing/assets/img/hero_hub.jpg">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="site-header"><div class="wrap">
+<header class="site-header"><div class="wrap hdr">
   <a class="brand" href="../index.html"><span class="logo">🎮</span><span class="brand-t">テック・ゲームレーダー</span></a>
-  <nav class="nav"><a href="../index.html">ホーム</a><a href="../briefings/index.html">ブリーフィング</a><a href="../xbox-games/index.html">Xbox ゲーム</a><a href="index.html" class="active">Epic・Steam・モバイル</a><a href="../nintendo-ps/index.html">ニンテンドー・PS</a><a href="../intel/index.html">Intel</a><a href="../hardware-ai/index.html">ハードウェア・AI</a><a href="../game-dev/index.html">ゲーム開発</a><a href="../events/index.html">イベント</a><a href="../highlights/index.html">過去のニュース</a><a href="../projects/index.html">開発中のゲーム</a></nav>
-  <div class="lang-switch" role="group" aria-label="Language"><a href="../../epic-android/index.html" lang="ko" hreflang="ko">한국어</a><a href="../../en/epic-android/index.html" lang="en" hreflang="en">English</a><a href="index.html" lang="ja" hreflang="ja" class="on" aria-current="true">日本語</a></div>
+  <div class="lang-switch" role="group" aria-label="Language"><a href="../../epic-android/index.html" lang="ko" hreflang="ko" title="한국어" aria-label="한국어">KO</a><a href="../../en/epic-android/index.html" lang="en" hreflang="en" title="English" aria-label="English">EN</a><a href="index.html" lang="ja" hreflang="ja" title="日本語" aria-label="日本語" class="on" aria-current="true">JA</a></div>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="メニュー"><span></span><span></span><span></span></button>
+  <nav class="mnav" id="mainnav" aria-label="メニュー"><a class="mi" href="../index.html">ホーム</a><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">ブリーフィング<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../briefings/index.html">今日のブリーフィング</a><a href="../highlights/index.html">過去のニュース</a></div></div><div class="mg active"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">ゲーム<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../xbox-games/index.html">Xbox ゲーム</a><a href="index.html" class="active" aria-current="page">Epic・Steam・モバイル</a><a href="../nintendo-ps/index.html">ニンテンドー・PS</a><a href="../projects/index.html">開発中のゲーム</a><a href="../events/index.html">イベント</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">テック<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../intel/index.html">Intel</a><a href="../hardware-ai/index.html">ハードウェア・AI</a><a href="../game-dev/index.html">ゲーム開発</a></div></div></nav>
 </div></header>
 <main class="wrap">
 <header class="page-head">
@@ -157,5 +159,51 @@
 <footer class="site-footer"><div class="wrap">
   テック・ゲームレーダー · 午前版 09:00 · 午後版 17:00（KST）<br>🟡噂 は公式の確認がないニュースです。すべての項目に元の出典リンクを付けています。
 </div></footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header'),tg=h.querySelector('.nav-toggle'),groups=[].slice.call(h.querySelectorAll('.mg'));
+  function closeAll(except){groups.forEach(function(g){if(g!==except){g.classList.remove('open');g.querySelector('.mg-btn').setAttribute('aria-expanded','false')}})}
+  function closeMenu(){closeAll();h.classList.remove('nav-open');tg.setAttribute('aria-expanded','false')}
+  groups.forEach(function(g){var b=g.querySelector('.mg-btn');
+    function setOpen(o){g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+    g.addEventListener('focusin',function(){if(!g.classList.contains('open')){closeAll(g);setOpen(true);g._fi=Date.now()}});
+    g.addEventListener('focusout',function(e){if(!e.relatedTarget||!g.contains(e.relatedTarget))setOpen(false)});
+    b.addEventListener('click',function(e){e.stopPropagation();if(g._fi&&Date.now()-g._fi<500){g._fi=0;return}var o=!g.classList.contains('open');closeAll(g);setOpen(o)});
+    g.addEventListener('mouseleave',function(){if(matchMedia('(min-width:761px)').matches)setOpen(false)});
+  });
+  tg.addEventListener('click',function(e){e.stopPropagation();var o=!h.classList.contains('nav-open');h.classList.toggle('nav-open',o);tg.setAttribute('aria-expanded',o);if(!o)closeAll()});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))closeMenu();else if(e.target.closest('.mg-menu a,.mi'))closeMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var f=document.activeElement,g=f&&f.closest?f.closest('.mg'):null;closeMenu();if(g&&g.contains(f))g.querySelector('.mg-btn').focus()}});
+  h.addEventListener('focusout',function(e){if(e.relatedTarget&&!h.contains(e.relatedTarget))closeMenu()});
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.tabbar[data-tabs]');if(!bar)return;
+  var tabs=[].slice.call(bar.querySelectorAll('a[data-tab]')),panels=[].slice.call(document.querySelectorAll('.tab-panel'));
+  if(!tabs.length||!panels.length)return;
+  document.documentElement.classList.add('tabs-on');
+  function show(id){
+    panels.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-tab')===id)});
+    tabs.forEach(function(a){var on=a.getAttribute('data-tab')===id;a.classList.toggle('active',on);a.setAttribute('aria-selected',on?'true':'false');
+      if(on&&bar.scrollWidth>bar.clientWidth){bar.scrollLeft=Math.max(0,a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2)}});
+  }
+  function fromHash(fix){
+    var h=location.hash.slice(1),el=null;try{h=decodeURIComponent(h)}catch(e){}
+    if(h)el=document.getElementById(h);
+    var p=el&&el.closest?el.closest('.tab-panel'):null;
+    show(p?p.getAttribute('data-tab'):tabs[0].getAttribute('data-tab'));
+    if(el&&p&&fix)el.scrollIntoView();
+  }
+  tabs.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();var id=a.getAttribute('data-tab');show(id);
+    try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}
+    var pn=document.querySelector('.tab-panel.on');
+    if(pn){var d=pn.getBoundingClientRect().top-(bar.getBoundingClientRect().bottom+8);if(d<0)window.scrollBy(0,d)}
+  })});
+  window.addEventListener('hashchange',function(){fromHash(true)});
+  fromHash(true);
+})();
+</script>
 </body>
 </html>
