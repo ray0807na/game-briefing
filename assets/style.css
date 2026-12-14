@@ -473,3 +473,8 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 .sec-head figcaption{font-size:.78rem;opacity:.7;padding:4px 10px}
 .tbl-hint{display:none;font-size:.85rem;opacity:.8;margin:6px 0 0}
 @media (max-width:760px){.tbl-hint{display:block}.sec-head img{aspect-ratio:16/9}}
+/* 모바일: 긴 제목이 화면 밖으로 넘치지 않게 줄바꿈 */
+@media (max-width:760px){
+.section-title,.part-title{flex-wrap:wrap;min-width:0}
+.section-title,.section-title small,.part-title,.ea-abody h3,.page-head h1{overflow-wrap:anywhere;word-break:break-word}
+}
