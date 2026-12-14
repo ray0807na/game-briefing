@@ -23,7 +23,7 @@
   <a class="brand" href="index.html"><span class="logo">🎮</span><span class="brand-t">テック・ゲームレーダー</span></a>
   <div class="lang-switch" role="group" aria-label="Language"><a href="../index.html" lang="ko" hreflang="ko" title="한국어" aria-label="한국어">KO</a><a href="../en/index.html" lang="en" hreflang="en" title="English" aria-label="English">EN</a><a href="index.html" lang="ja" hreflang="ja" title="日本語" aria-label="日本語" class="on" aria-current="true">JA</a></div>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="メニュー"><span></span><span></span><span></span></button>
-  <nav class="mnav" id="mainnav" aria-label="メニュー"><a class="mi active" href="index.html">ホーム</a><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">ブリーフィング<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="briefings/index.html">今日のブリーフィング</a><a href="highlights/index.html">過去のニュース</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">ゲーム<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="xbox-games/index.html">Xbox ゲーム</a><a href="epic-android/index.html">Epic・Steam・モバイル</a><a href="nintendo-ps/index.html">ニンテンドー・PS</a><a href="projects/index.html">開発中のゲーム</a><a href="events/index.html">イベント</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">テック<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="intel/index.html">Intel</a><a href="hardware-ai/index.html">ハードウェア・AI</a><a href="game-dev/index.html">ゲーム開発</a></div></div></nav>
+  <nav class="mnav" id="mainnav" aria-label="メニュー"><a class="mi active" href="index.html">ホーム</a><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">ブリーフィング<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="briefings/index.html">今日のブリーフィング</a><a href="highlights/index.html">過去のニュース</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">ゲーム<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="xbox-games/index.html">Xbox ゲーム</a><a href="epic-android/index.html">Epic・Steam・モバイル</a><a href="nintendo-ps/index.html">ニンテンドー・PS</a><a href="deals/index.html">セール情報</a><a href="projects/index.html">開発中のゲーム</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">テック<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="intel/index.html">Intel</a><a href="hardware-ai/index.html">ハードウェア・AI</a><a href="game-dev/index.html">ゲーム開発</a></div></div><a class="mi" href="events/index.html">イベント</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hub-hero">
@@ -98,17 +98,27 @@
   var h=document.querySelector('.site-header'),tg=h.querySelector('.nav-toggle'),groups=[].slice.call(h.querySelectorAll('.mg'));
   function closeAll(except){groups.forEach(function(g){if(g!==except){g.classList.remove('open');g.querySelector('.mg-btn').setAttribute('aria-expanded','false')}})}
   function closeMenu(){closeAll();h.classList.remove('nav-open');tg.setAttribute('aria-expanded','false')}
+  var skipFI=false;
   groups.forEach(function(g){var b=g.querySelector('.mg-btn');
     function setOpen(o){g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
-    g.addEventListener('focusin',function(){if(!g.classList.contains('open')){closeAll(g);setOpen(true);g._fi=Date.now()}});
+    g.addEventListener('focusin',function(){if(skipFI){skipFI=false;return}if(!g.classList.contains('open')){closeAll(g);setOpen(true);g._fi=Date.now()}});
     g.addEventListener('focusout',function(e){if(!e.relatedTarget||!g.contains(e.relatedTarget))setOpen(false)});
-    b.addEventListener('click',function(e){e.stopPropagation();if(g._fi&&Date.now()-g._fi<500){g._fi=0;return}var o=!g.classList.contains('open');closeAll(g);setOpen(o)});
-    g.addEventListener('mouseleave',function(){if(matchMedia('(min-width:761px)').matches)setOpen(false)});
+    b.addEventListener('click',function(e){e.stopPropagation();if(matchMedia('(min-width:761px)').matches&&g._hov){if(g._hc===0){g._hc=1;if(g.classList.contains('open')){g._fi=0;return}}else g._hc++}
+      if(g._fi&&Date.now()-g._fi<500){g._fi=0;return}var o=!g.classList.contains('open');closeAll(g);setOpen(o)});
+    function desk(){return matchMedia('(min-width:761px)').matches}
+    g._hov=false;g._hc=0;
+    g.addEventListener('mouseenter',function(){if(!desk())return;g._hov=true;g._hc=0;closeAll(g);setOpen(true)});
+    g.addEventListener('mouseleave',function(){g._hov=false;g._hc=0;if(desk())setOpen(false)});
   });
   tg.addEventListener('click',function(e){e.stopPropagation();var o=!h.classList.contains('nav-open');h.classList.toggle('nav-open',o);tg.setAttribute('aria-expanded',o);if(!o)closeAll()});
   document.addEventListener('click',function(e){if(!h.contains(e.target))closeMenu();else if(e.target.closest('.mg-menu a,.mi'))closeMenu()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var f=document.activeElement,g=f&&f.closest?f.closest('.mg'):null;closeMenu();if(g&&g.contains(f))g.querySelector('.mg-btn').focus()}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var f=document.activeElement,g=f&&f.closest?f.closest('.mg'):null;closeMenu();if(g&&g.contains(f)){var bb=g.querySelector('.mg-btn');if(document.activeElement!==bb){skipFI=true;bb.focus();skipFI=false}}}});
   h.addEventListener('focusout',function(e){if(e.relatedTarget&&!h.contains(e.relatedTarget))closeMenu()});
+  var langs=[].slice.call(h.querySelectorAll('.lang-switch a'));
+  langs.forEach(function(a){a.setAttribute('data-href',a.getAttribute('href').split('#')[0])});
+  function fixLang(){var hs=location.hash||'';langs.forEach(function(a){a.setAttribute('href',a.getAttribute('data-href')+hs)})}
+  fixLang();window.addEventListener('hashchange',fixLang);
+  langs.forEach(function(a){a.addEventListener('click',fixLang)});
 })();
 </script>
 <script>
@@ -133,7 +143,7 @@
     e.preventDefault();var id=a.getAttribute('data-tab');show(id);
     try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}
     var pn=document.querySelector('.tab-panel.on');
-    if(pn){var d=pn.getBoundingClientRect().top-(bar.getBoundingClientRect().bottom+8);if(d<0)window.scrollBy(0,d)}
+    if(pn){var pt=pn.getBoundingClientRect().top,d=pt-(bar.getBoundingClientRect().bottom+8);if(d<0||pt>window.innerHeight-80)window.scrollBy(0,d)}
   })});
   window.addEventListener('hashchange',function(){fromHash(true)});
   fromHash(true);
