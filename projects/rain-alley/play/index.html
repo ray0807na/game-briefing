@@ -16,6 +16,11 @@
     .q.on { background: rgba(255, 196, 140, 0.28); border-color: rgba(255, 210, 160, 0.7); }
     #hint { position: absolute; left: 16px; bottom: 14px; font-size: 12px; opacity: 0.82; text-shadow: 0 1px 6px #000; max-width: 70vw; }
     #fps { position: absolute; right: 16px; top: 14px; font-variant-numeric: tabular-nums; font-size: 12px; opacity: 0.7; }
+    #mode { position: absolute; right: 16px; bottom: 14px; pointer-events: auto; background: rgba(8,10,16,0.45); color: #efeae2; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+    #start { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(7,9,16,0.72); }
+    #start .card { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    #start button { min-width: 160px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(8,10,16,0.72); color: #efeae2; font-size: 15px; cursor: pointer; }
+    #start button.primary { background: rgba(255, 196, 140, 0.28); }
     #load { position: fixed; inset: 0; display: grid; place-items: center; background: #0b1020; z-index: 5; letter-spacing: 0.12em; }
     #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 4; }
     #touch { display: none; }
@@ -27,7 +32,7 @@
       #pads button { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.28); color: #fff; font-size: 12px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-YmE9LGV9.js"></script>
+  <script type="module" crossorigin src="./assets/index-uN7YyQvs.js"></script>
 </head>
 <body>
   <div id="flash"></div>
@@ -42,7 +47,8 @@
       <button id="style">애니</button>
       <button id="sound">소리</button>
     </div>
-    <div id="hint">WASD 이동 · 마우스 시점 · Ctrl 걷기 · Shift 달리기 · Space 점프 · 클릭 공격 · 우클릭 구르기 · F 정면 · G 골목</div>
+    <div id="hint">WASD 이동 · 마우스 시점 · Shift 가벼운 달리기 · M 또는 Tab 으로 동작 · 발소리와 물웅덩이</div>
+    <button id="mode" type="button">산책</button>
     <div id="fps"></div>
     <div id="touch">
       <div id="stick"><div id="knob"></div></div>
@@ -51,7 +57,14 @@
         <button data-a="attack">공격</button>
         <button data-a="dodge">구르기</button>
         <button data-a="sprint">달리기</button>
+        <button id="touch-mode" type="button">산책</button>
       </div>
+    </div>
+  </div>
+  <div id="start">
+    <div class="card">
+      <button id="go-walk" class="primary" type="button">산책</button>
+      <button id="go-motion" type="button">동작</button>
     </div>
   </div>
 </body>
