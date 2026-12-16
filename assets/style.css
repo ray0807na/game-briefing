@@ -634,3 +634,4 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 .stk-map th[scope=row]{text-align:left}
 .stk-map td.yes{color:var(--green);font-size:1.15rem}
 .stk-map td.no,.stk-map td.self{color:var(--muted)}
+.stk-desc{color:var(--muted);font-size:.88rem;margin:3px 0 0}
