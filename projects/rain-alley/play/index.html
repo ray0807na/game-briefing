@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>골목 — 비 온 뒤</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #070910; overflow: hidden; color: #efeae2; font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    canvas { display: block; width: 100%; height: 100%; }
+    #ui { position: fixed; inset: 0; pointer-events: none; }
+    #ui button, #ui .q { pointer-events: auto; }
+    #top { position: absolute; left: 16px; top: 14px; display: flex; gap: 8px; align-items: center; }
+    h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-shadow: 0 1px 8px #000; }
+    .q, #sound, #tone, #style { background: rgba(8,10,16,0.45); color: #efeae2; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; backdrop-filter: blur(8px); }
+    .q.on { background: rgba(255, 196, 140, 0.28); border-color: rgba(255, 210, 160, 0.7); }
+    #hint { position: absolute; left: 16px; bottom: 14px; font-size: 12px; opacity: 0.82; text-shadow: 0 1px 6px #000; max-width: 70vw; }
+    #fps { position: absolute; right: 16px; top: 14px; font-variant-numeric: tabular-nums; font-size: 12px; opacity: 0.7; }
+    #load { position: fixed; inset: 0; display: grid; place-items: center; background: #0b1020; z-index: 5; letter-spacing: 0.12em; }
+    #touch { display: none; }
+    @media (pointer: coarse) {
+      #touch { display: block; }
+      #stick { position: absolute; left: 24px; bottom: 28px; width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.2); pointer-events: auto; }
+      #knob { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.35); position: absolute; left: 36px; top: 36px; }
+      #pads { position: absolute; right: 18px; bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; pointer-events: auto; }
+      #pads button { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.28); color: #fff; font-size: 12px; }
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-6o9pth1Q.js"></script>
+</head>
+<body>
+  <div id="load">골목을 밝히는 중…</div>
+  <div id="ui">
+    <div id="top">
+      <h1>골목</h1>
+      <button class="q" data-q="low">낮음</button>
+      <button class="q on" data-q="med">보통</button>
+      <button class="q" data-q="high">높음</button>
+      <button id="tone">AgX</button>
+      <button id="style">애니</button>
+      <button id="sound">소리</button>
+    </div>
+    <div id="hint">WASD 이동 · 마우스 시점 · Ctrl 걷기 · Shift 달리기 · Space 점프 · 클릭 공격 · 우클릭 구르기 · F 정면 · G 골목</div>
+    <div id="fps"></div>
+    <div id="touch">
+      <div id="stick"><div id="knob"></div></div>
+      <div id="pads">
+        <button data-a="jump">점프</button>
+        <button data-a="attack">공격</button>
+        <button data-a="dodge">구르기</button>
+        <button data-a="sprint">달리기</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
