@@ -679,3 +679,4 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 @media (max-width:640px){ .media-v2 .ea-alerts{grid-template-columns:1fr} }
 .media-v2 .ea-aimg img.mv-contain{object-fit:contain}
 .media-v2 .mv-noimg .mv-ph-inner{padding-top:44px}
+.media-v2 .mv-ph-ott{background:linear-gradient(135deg,#1d2440,#0f1118 60
