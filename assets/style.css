@@ -651,3 +651,7 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 @media (min-width:900px){
   .media-page .ea-aimg{align-items:flex-start}
 }
+
+/* 게임 개발 상단 큰 탭 (엔진·도구 소식 / 개발 중인 게임) — 2026-12-17 */
+.gd-main-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.gd-main-tabs .gd-main-tab{font-size:1.05rem;font-weight:700;padding:10px 20px}
