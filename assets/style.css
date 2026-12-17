@@ -635,3 +635,19 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 .stk-map td.yes{color:var(--green);font-size:1.15rem}
 .stk-map td.no,.stk-map td.self{color:var(--muted)}
 .stk-desc{color:var(--muted);font-size:.88rem;margin:3px 0 0}
+
+/* 미디어 콘텐츠 (/media/) — 2026-12-17 신설: 이미지를 크게, 원본 비율 그대로 */
+.media-page .ea-alerts{grid-template-columns:1fr;gap:26px}
+.media-page .ea-aimg{aspect-ratio:auto;background:#0b0d12}
+.media-page .ea-aimg img{width:100%;height:auto;object-fit:contain}
+.media-page .ea-abody h3{font-size:1.25rem}
+.media-page .ea-desc{font-size:1rem;line-height:1.75}
+.media-page .media-empty{padding:14px 16px;border:1px dashed var(--line);border-radius:12px}
+.media-page section[id]{scroll-margin-top:150px}
+@media (min-width:900px){
+  .media-page .ea-alert{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+  .media-page .ea-aimg{height:100%;display:flex;align-items:center}
+}
+@media (min-width:900px){
+  .media-page .ea-aimg{align-items:flex-start}
+}
