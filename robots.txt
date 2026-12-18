@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ray0807na.github.io/game-briefing/sitemap.xml
