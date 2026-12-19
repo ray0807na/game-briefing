@@ -24,7 +24,7 @@
   <a class="brand" href="../index.html"><span class="logo">🎮</span><span class="brand-t">Tech &amp; Game Radar</span></a>
   <div class="lang-switch" role="group" aria-label="Language"><a href="../../epic-android/index.html" lang="ko" hreflang="ko" title="한국어" aria-label="한국어">KO</a><a href="index.html" lang="en" hreflang="en" title="English" aria-label="English" class="on" aria-current="true">EN</a><a href="../../ja/epic-android/index.html" lang="ja" hreflang="ja" title="日本語" aria-label="日本語">JA</a></div>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>
-  <nav class="mnav" id="mainnav" aria-label="Menu"><a class="mi" href="../index.html">Home</a><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Briefings<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../briefings/index.html">Today&#x27;s briefing</a><a href="../highlights/index.html">Past news</a></div></div><div class="mg active"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Games<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../weekly/index.html">This Week: Releases, Demos &amp; Betas</a><a href="../xbox-games/index.html">Xbox Games</a><a href="index.html" class="active" aria-current="page">Epic · Steam · Mobile</a><a href="../nintendo-ps/index.html">Nintendo · PS</a><a href="../deals/index.html">Game Deals</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Tech<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../intel/index.html">Intel</a><a href="../stocks/index.html">Stocks</a><a href="../hardware-ai/index.html">Hardware &amp; AI</a><a href="../game-dev/index.html">Game Dev</a></div></div><a class="mi" href="../events/index.html">Events</a><a class="mi" href="../media/index.html">Media</a></nav>
+  <nav class="mnav" id="mainnav" aria-label="Menu"><a class="mi" href="../index.html">Home</a><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Briefings<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../briefings/index.html">Today&#x27;s briefing</a><a href="../highlights/index.html">Past news</a></div></div><div class="mg active"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Games<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../weekly/index.html">This Week: Releases, Demos &amp; Betas</a><a href="../xbox-games/index.html">Xbox Games</a><a href="index.html" class="active" aria-current="page">Epic · Steam · Mobile</a><a href="../nintendo-ps/index.html">Nintendo · PS</a><a href="../deals/index.html">Game Deals</a><a href="../projects/index.html">In Development</a></div></div><div class="mg"><button type="button" class="mg-btn" aria-haspopup="true" aria-expanded="false">Tech<span class="caret" aria-hidden="true">▾</span></button><div class="mg-menu"><a href="../intel/index.html">Intel</a><a href="../stocks/index.html">Stocks</a><a href="../hardware-ai/index.html">Hardware &amp; AI</a><a href="../game-dev/index.html">Game Dev</a></div></div><a class="mi" href="../events/index.html">Events</a><a class="mi" href="../media/index.html">Media</a></nav>
 </div></header>
 <main class="wrap">
 <header class="page-head">
@@ -259,6 +259,64 @@
   })});
   window.addEventListener('hashchange',function(){fromHash(true)});
   fromHash(true);
+})();
+</script>
+<script>
+(function(){
+  var lists=[].slice.call(document.querySelectorAll('.deal-list[data-page]'));
+  if(!lists.length)return;
+  var T={shown:'Showing {a} of {b}'};
+  lists.forEach(function(list){
+    var panel=list.closest('.tab-panel')||list.parentElement;
+    var tools=panel.querySelector('.deal-tools'),more=panel.querySelector('.deal-more'),empty=panel.querySelector('.deal-empty');
+    var items=[].slice.call(list.children),page=parseInt(list.getAttribute('data-page'),10)||30;
+    items.forEach(function(li,i){li._i=i});
+    var st={min:0,sort:'default',limit:page};
+    function num(li,k){var v=li.getAttribute(k);return v===null||v===''?null:parseFloat(v)}
+    function apply(){
+      var arr=items.filter(function(li){if(!st.min)return true;var p=num(li,'data-pct');return p!==null&&p>=st.min});
+      arr.sort(function(a,b){
+        var r=0;
+        if(st.sort==='pct'){r=(num(b,'data-pct')||-1)-(num(a,'data-pct')||-1)}
+        else if(st.sort==='price-asc'){var pa=num(a,'data-price'),pb=num(b,'data-price');r=(pa===null?1e12:pa)-(pb===null?1e12:pb)}
+        else if(st.sort==='price-desc'){var qa=num(a,'data-price'),qb=num(b,'data-price');r=(qb===null?-1:qb)-(qa===null?-1:qa)}
+        else if(st.sort==='end'){var ea=a.getAttribute('data-end')||'',eb=b.getAttribute('data-end')||'';if(!ea&&!eb)r=0;else if(!ea)r=1;else if(!eb)r=-1;else r=ea<eb?-1:ea>eb?1:0}
+        return r||a._i-b._i});
+      arr.forEach(function(li){list.appendChild(li)});
+      items.forEach(function(li){li.hidden=true});
+      arr.forEach(function(li,i){li.hidden=i>=st.limit});
+      var shown=Math.min(arr.length,st.limit);
+      if(more){more.hidden=arr.length<=st.limit;var n=more.querySelector('.deal-more-n');if(n)n.textContent='('+shown+'/'+arr.length+')'}
+      if(empty)empty.hidden=arr.length>0;
+      if(tools){var c=tools.querySelector('.deal-count');if(c)c.textContent=T.shown.replace('{a}',shown).replace('{b}',arr.length)}
+    }
+    if(tools){
+      tools.hidden=false;
+      [].slice.call(tools.querySelectorAll('[data-df]')).forEach(function(b){b.addEventListener('click',function(){
+        st.min=parseInt(b.getAttribute('data-df'),10)||0;st.limit=page;
+        [].slice.call(tools.querySelectorAll('[data-df]')).forEach(function(x){var on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});
+        apply()})});
+      var sel=tools.querySelector('select');
+      sel.addEventListener('change',function(){st.sort=sel.value;st.limit=page;apply()});
+    }
+    if(more){more.addEventListener('click',function(){st.limit+=page;apply()})}
+    apply();
+  });
+})();
+</script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.tabbar, .quick'));
+  function upd(el){
+    var more=el.scrollWidth-el.clientWidth>4;
+    el.classList.toggle('scroll-more',more&&el.scrollLeft+el.clientWidth<el.scrollWidth-4);
+    el.classList.toggle('scroll-back',more&&el.scrollLeft>4);
+  }
+  els.forEach(function(el){upd(el);el.addEventListener('scroll',function(){upd(el)},{passive:true})});
+  window.addEventListener('resize',function(){els.forEach(upd)});
+  window.addEventListener('hashchange',function(){setTimeout(function(){els.forEach(upd)},60)});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tabbar'))setTimeout(function(){els.forEach(upd)},80)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){els.forEach(upd)});
 })();
 </script>
 </body>
