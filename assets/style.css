@@ -814,3 +814,25 @@ html[lang="ja"] .section-title,html[lang="ja"] .section-title small,html[lang="j
   .deal .ea-btns .xa-more{flex:0 1 auto;min-width:0;background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;font-weight:700;color:var(--green)}
 }
 
+
+/* --- 헤더 보정: 44px 터치 영역 확대로 좁아진 브랜드·태블릿 헤더 넘침 해결 --- */
+@media (max-width:760px){
+  .site-header .wrap.hdr{width:calc(100% - 16px);gap:6px}
+  .site-header .hdr .lang-switch{margin-left:auto}
+}
+/* 761~1000px: 브랜드 글자가 들어갈 폭이 없으면 로고만 표시 (잘린 글자 조각 방지) */
+@media (min-width:761px) and (max-width:1000px){
+  .site-header .hdr .brand-t{display:none}
+}
+@media (min-width:761px) and (max-width:800px){
+  .site-header .wrap.hdr{gap:4px}
+  .site-header .hdr .mnav{gap:0}
+  .site-header .hdr .mnav .mi,.site-header .hdr .mnav .mg-btn{padding-left:7px;padding-right:7px}
+  .site-header .hdr .lang-switch{margin-left:2px}
+}
+/* 좁은 모바일: 브랜드 글자 크기를 조금 줄여 사이트 이름이 잘리지 않게 */
+@media (max-width:389px){
+  .site-header .hdr .brand-t{font-size:.84rem}
+  html[lang=ja] .site-header .hdr .brand-t{font-size:.7rem}
+  .site-header .wrap.hdr{gap:4px}
+}
