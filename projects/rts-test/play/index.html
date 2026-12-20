@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#06090d">
 <link rel="icon" href="data:,">
 <title>rts테스트 · Babylon.js</title>
-  <script type="module" crossorigin src="./assets/index-DXerUaz2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BcVL5cVg.css">
+  <script type="module" crossorigin src="./assets/index-Cx76R7jB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1_OWET1.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -23,6 +23,8 @@
     <div class="tp t1" id="tp1"></div>
   </div>
   <div id="tools">
+    <div class="lbl spec-only">매치</div>
+    <div class="seg spec-only" id="fmtToolSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button></div>
     <div class="lbl">카메라</div>
     <div class="seg v" id="camSeg"><button data-c="director">자동 감독</button><button data-c="free">자유</button><button data-c="south">남쪽 추적</button><button data-c="north">북쪽 추적</button></div>
     <div class="lbl">시야</div>
@@ -51,6 +53,7 @@
     <div class="brand">rts테스트 <span>BABYLON · PHASE 3</span></div>
     <div class="sub">광개토 전장 · 실시간 전략 · 관전 중심</div>
     <div class="sec"><div class="lbl">관전 (AI 대 AI)</div>
+      <div class="opt">형식 <span class="seg" id="fmtMenuSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button></span></div>
       <div class="opt"><span class="dot t0"></span>남쪽 <span class="seg" id="ai0"><button data-d="easy">쉬움</button><button data-d="normal">보통</button><button data-d="hard">어려움</button></span></div>
       <div class="opt"><span class="dot t1"></span>북쪽 <span class="seg" id="ai1"><button data-d="easy">쉬움</button><button data-d="normal">보통</button><button data-d="hard">어려움</button></span></div>
       <div class="opt">시드 <input id="seedIn" type="number" value="1000"> <button class="big" id="specBtn">관전 시작</button></div>
