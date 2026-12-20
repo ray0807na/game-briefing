@@ -806,7 +806,8 @@ html[lang="ja"] .section-title,html[lang="ja"] .section-title small,html[lang="j
   .home-latest .section-title{margin-top:16px}
   .hl-body{padding:14px 16px 16px}
   .hl-media{aspect-ratio:16/9}
-  .hub-hero-slim img{max-height:120px}
+  /* 모바일: 첫 제목 줄까지 온전히 보이도록 196px (글자 중간 잘림 방지) */
+  .hub-hero-slim img{max-height:196px}
   .deal-count{margin-left:0;width:100%}
   /* 모바일 할인 카드 버튼: 한 줄 정렬 */
   .deal .ea-btns{flex-wrap:nowrap;align-items:center;gap:8px}
@@ -893,3 +894,8 @@ html[lang="ja"] .site-header .hdr .brand-t{letter-spacing:.01em}
 
 /* --- EN/JA 홈 CTA 안의 (Korean)/(韓国語) 표시 대비 개선 --- */
 .hl-card .cta .lang-note,.hero .cta .lang-note{color:#06210a;opacity:.82}
+
+/* --- nav-v2: 761~1000px에서 KO·EN은 브랜드 글자 표시 (공간 충분), JA는 폭 부족으로 로고만 --- */
+@media (min-width:761px) and (max-width:1000px){
+  html:not([lang="ja"]) .site-header .hdr .brand-t{display:inline}
+}
