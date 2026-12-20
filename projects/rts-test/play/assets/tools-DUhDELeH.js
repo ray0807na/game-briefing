@@ -1,0 +1,1 @@
+import{Kn as e}from"./index-DW2_iYmf.js";e();

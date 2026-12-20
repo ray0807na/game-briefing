@@ -1,1 +1,0 @@
-import{Kn as e}from"./index-CY2TJdgi.js";e();
