@@ -836,3 +836,60 @@ html[lang="ja"] .section-title,html[lang="ja"] .section-title small,html[lang="j
   html[lang=ja] .site-header .hdr .brand-t{font-size:.7rem}
   .site-header .wrap.hdr{gap:4px}
 }
+
+/* =====================================================================
+   네비게이션바 · 로고 리디자인 v2 (2026-12-20, UI/UX Bot)
+   ===================================================================== */
+/* --- 헤더 바탕: 반투명 블러 + 1px 헤어라인 --- */
+.site-header{background:rgba(9,12,10,.72);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+
+/* --- 로고: 인라인 SVG 브리핑 라인 마크 --- */
+.site-header .brand .logo{width:24px;height:24px;border-radius:0;background:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;color:var(--text);flex:0 0 auto}
+.site-header .brand .logo svg{display:block;width:24px;height:24px}
+.site-header .hdr .brand{gap:10px}
+.site-header .hdr .brand-t{font-weight:650;font-size:.98rem;letter-spacing:-.012em;color:var(--text)}
+html[lang="ja"] .site-header .hdr .brand-t{letter-spacing:.01em}
+
+/* --- 데스크톱 메뉴: 가벼운 타이포 + 얇은 활성 인디케이터 --- */
+@media (min-width:761px){
+  .site-header .hdr .mnav{gap:2px}
+  .site-header .hdr .mnav .mi,.site-header .hdr .mnav .mg-btn{position:relative;font-weight:500;font-size:.93rem;letter-spacing:-.005em;color:#aebcb1;padding:8px 11px;border-radius:8px;background:none;transition:color .15s,background .15s}
+  .site-header .hdr .mnav .mi:hover,.site-header .hdr .mnav .mg-btn:hover,.site-header .hdr .mnav .mg.open>.mg-btn{color:var(--text);background:rgba(255,255,255,.05)}
+  .site-header .hdr .mnav .mi.active,.site-header .hdr .mnav .mg.active>.mg-btn{color:var(--text);background:none;font-weight:600}
+  .site-header .hdr .mnav .mi.active::after,.site-header .hdr .mnav .mg.active>.mg-btn::after{content:"";position:absolute;left:11px;right:11px;bottom:1px;height:2px;border-radius:2px;background:var(--green)}
+  .site-header .hdr .mnav .caret{font-size:.62em;opacity:.6;margin-left:1px;transition:transform .15s}
+  .site-header .hdr .mnav .mg.open>.mg-btn .caret{transform:rotate(180deg)}
+  /* 드롭다운 패널 */
+  .site-header .hdr .mg-menu{top:calc(100% + 8px);min-width:208px;padding:6px;background:rgba(15,20,16,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
+  .site-header .hdr .mg-menu a{position:relative;padding:9px 12px;border-radius:8px;font-weight:500;font-size:.92rem;color:#b7c4ba}
+  .site-header .hdr .mg-menu a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+  .site-header .hdr .mg-menu a.active{color:var(--text);background:rgba(82,209,74,.10);font-weight:600}
+}
+
+/* --- 언어 전환기: 컴팩트 세그먼트 --- */
+.site-header .hdr .lang-switch{gap:0;padding:0;border:0;border-radius:0;background:none;align-items:center}
+.site-header .hdr .lang-switch a{position:relative;min-width:34px;min-height:32px;padding:4px 8px;border-radius:6px;font-size:.76rem;font-weight:600;letter-spacing:.06em;color:#8d9c91;background:none}
+.site-header .hdr .lang-switch a+a::before{content:"";position:absolute;left:-1px;top:50%;width:1px;height:11px;margin-top:-5.5px;background:rgba(255,255,255,.16)}
+.site-header .hdr .lang-switch a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.site-header .hdr .lang-switch a.on{color:var(--green);background:none}
+.site-header .hdr .lang-switch a.on::after{content:"";position:absolute;left:9px;right:9px;bottom:3px;height:1.5px;border-radius:2px;background:var(--green)}
+
+/* --- 모바일 헤더 · 메뉴 버튼 --- */
+.nav-toggle{border:1px solid rgba(255,255,255,.10);border-radius:9px;background:rgba(255,255,255,.03)}
+.nav-toggle span{height:1.5px;width:17px;border-radius:1px}
+.site-header.nav-open .nav-toggle{background:rgba(255,255,255,.08)}
+@media (max-width:760px){
+  .site-header .hdr .mnav{background:rgba(9,12,10,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 20px 40px rgba(0,0,0,.45);padding:8px 16px 16px}
+  .site-header .hdr .mnav .mi{font-weight:600;border-radius:8px}
+  .site-header .hdr .mnav .mi.active{background:none;color:var(--text);box-shadow:inset 2px 0 0 var(--green)}
+  .site-header .hdr .mnav .mg-btn{font-size:.76rem;letter-spacing:.08em;color:#8d9c91;text-transform:none;padding-top:14px}
+  .site-header .hdr .mnav .mg-menu a{border-radius:8px;font-weight:500}
+  .site-header .hdr .mnav .mg-menu a.active{background:none;color:var(--green)}
+  .site-header .hdr .lang-switch a{min-width:38px;min-height:40px}
+}
+
+/* --- 홈 슬림 히어로: 위쪽 배지가 잘리지 않게 상단 기준 크롭 --- */
+.hub-hero-slim img{object-position:left top}
+
+/* --- EN/JA 홈 CTA 안의 (Korean)/(韓国語) 표시 대비 개선 --- */
+.hl-card .cta .lang-note,.hero .cta .lang-note{color:#06210a;opacity:.82}

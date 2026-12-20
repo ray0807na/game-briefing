@@ -1,0 +1,1 @@
+export{c as gpsPartitionComputeShaderWGSL}from"./splatFileLoader.pure-CF-nhJNn.js";
