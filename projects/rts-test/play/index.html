@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#06090d">
 <link rel="icon" href="data:,">
 <title>rts테스트 · Babylon.js</title>
-  <script type="module" crossorigin src="./assets/index-DFsTr7bA.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C9Wjjrha.css">
+  <script type="module" crossorigin src="./assets/index-0ZWooKQT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CZ4MFJhF.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -26,7 +26,7 @@
   </div>
   <div id="tools">
     <div class="lbl spec-only" data-i18n="match">매치</div>
-    <div class="seg spec-only" id="fmtToolSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button></div>
+    <div class="seg spec-only" id="fmtToolSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button><button data-f="4v4">4:4</button></div>
     <div class="lbl" data-i18n="camera">카메라</div>
     <div class="seg v" id="camSeg"><button data-c="director" data-i18n="camDirector">자동 감독</button><button data-c="free" data-i18n="camFree">자유</button><button data-c="south" data-i18n="camSouth">남쪽 추적</button><button data-c="north" data-i18n="camNorth">북쪽 추적</button></div>
     <div class="lbl" data-i18n="vision">시야</div>
@@ -55,13 +55,13 @@
     <div class="brand"><span data-i18n="brand">rts테스트</span> <span>BABYLON · PHASE 3</span></div>
     <div class="sub" data-i18n="sub">광개토 전장 · 실시간 전략 · 관전 중심</div>
     <div class="sec"><div class="lbl" data-i18n="specSection">관전 (AI 대 AI)</div>
-      <div class="opt"><span data-i18n="format">형식</span> <span class="seg" id="fmtMenuSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button></span></div>
+      <div class="opt"><span data-i18n="format">형식</span> <span class="seg" id="fmtMenuSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button><button data-f="4v4">4:4 Rust</button></span></div>
       <div class="opt"><span class="dot t0"></span><span data-i18n="southSide">남쪽</span> <span class="seg" id="ai0"><button data-d="easy" data-i18n="easy">쉬움</button><button data-d="normal" data-i18n="normal">보통</button><button data-d="hard" data-i18n="hard">어려움</button></span></div>
       <div class="opt"><span class="dot t1"></span><span data-i18n="northSide">북쪽</span> <span class="seg" id="ai1"><button data-d="easy" data-i18n="easy">쉬움</button><button data-d="normal" data-i18n="normal">보통</button><button data-d="hard" data-i18n="hard">어려움</button></span></div>
       <div class="opt"><span data-i18n="seed">시드</span> <input id="seedIn" type="number" value="1000"> <button class="big" id="specBtn" data-i18n="specStart">관전 시작</button></div>
     </div>
     <div class="sec"><div class="lbl" data-i18n="playSection">플레이 (나 대 AI)</div>
-      <div class="opt"><span data-i18n="enemyDiff">적 난이도</span> <span class="seg" id="pd"><button data-d="easy" data-i18n="easy">쉬움</button><button data-d="normal" data-i18n="normal">보통</button><button data-d="hard" data-i18n="hard">어려움</button></span> <button class="big alt" id="playBtn" data-i18n="sortie">출정</button></div>
+      <div class="opt"><span data-i18n="enemyDiff">적 난이도</span> <span class="seg" id="pd"><button data-d="easy" data-i18n="easy">쉬움</button><button data-d="normal" data-i18n="normal">보통</button><button data-d="hard" data-i18n="hard">어려움</button></span> <button class="big alt" id="playBtn" data-i18n="sortie">출정</button> <button class="big alt" id="play4v4Btn" data-i18n="sortie4v4">4:4 출정 (Rust)</button></div>
       <div class="hint" data-i18n="playHint">좌클릭 선택 · 드래그 범위 · 우클릭 명령 · Q~C 명령 카드 · Ctrl+1~5 부대 · 터치: 탭 명령, 길게 눌러 공격 이동 · 게임패드 지원</div>
     </div>
     <div class="sec"><div class="lbl" data-i18n="labSection">실험실 (AI 대 AI 일괄 · 백그라운드 작업자)</div>
