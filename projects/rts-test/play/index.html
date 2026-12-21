@@ -2,14 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var n=function(v){v=(v||'').trim().toLowerCase();return v==='ko'||v==='en'||v==='ja'?v:null};var l=n(new URLSearchParams(location.search).get('lang'));if(!l){try{l=n(localStorage.getItem('rts_test_lang'))}catch(e){}}if(!l){var r=document.referrer||'';l=/\/en\//.test(r)?'en':/\/ja\//.test(r)?'ja':null}if(!l){var g=(navigator.language||'').toLowerCase();l=g.indexOf('ko')===0?'ko':g.indexOf('ja')===0?'ja':'en'}document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}})();</script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#06090d">
 <link rel="icon" href="data:,">
 <title>rts테스트 · Babylon.js</title>
-  <script type="module" crossorigin src="./assets/index-0ZWooKQT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CZ4MFJhF.css">
+  <script type="module" crossorigin src="./assets/index-Cx76R7jB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1_OWET1.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -18,66 +16,66 @@
   <div id="top">
     <div class="tp t0" id="tp0"></div>
     <div id="tc">
-      <div class="row"><button class="hb" id="menuBtn" data-i18n-title="menuTitle" title="메뉴 (Esc)">☰</button><span id="clock">0:00</span>
-        <span class="seg" id="langSeg" role="group" aria-label="Language"><button data-l="ko" lang="ko">KO</button><button data-l="en" lang="en">EN</button><button data-l="ja" lang="ja">JA</button></span><span class="seg" id="speedSeg"><button data-s="0">⏸</button><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="4">4×</button><button data-s="8">8×</button><button data-s="step" data-i18n-title="stepTitle" title="1초 진행">+1s</button></span></div>
+      <div class="row"><button class="hb" id="menuBtn" title="메뉴 (Esc)">☰</button><span id="clock">0:00</span>
+        <span class="seg" id="speedSeg"><button data-s="0">⏸</button><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="4">4×</button><button data-s="8">8×</button><button data-s="step" title="1초 진행">+1s</button></span></div>
       <div id="cmp"><div class="a"></div><div class="b"></div></div>
     </div>
     <div class="tp t1" id="tp1"></div>
   </div>
   <div id="tools">
-    <div class="lbl spec-only" data-i18n="match">매치</div>
-    <div class="seg spec-only" id="fmtToolSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button><button data-f="4v4">4:4</button></div>
-    <div class="lbl" data-i18n="camera">카메라</div>
-    <div class="seg v" id="camSeg"><button data-c="director" data-i18n="camDirector">자동 감독</button><button data-c="free" data-i18n="camFree">자유</button><button data-c="south" data-i18n="camSouth">남쪽 추적</button><button data-c="north" data-i18n="camNorth">북쪽 추적</button></div>
-    <div class="lbl" data-i18n="vision">시야</div>
-    <div class="seg" id="visSeg"><button data-v="all" data-i18n="visAll">전체</button><button data-v="0" data-i18n="south">남</button><button data-v="1" data-i18n="north">북</button></div>
-    <div class="lbl" data-i18n="quality">화질</div>
-    <div class="seg" id="qSeg"><button data-q="high" data-i18n="qHigh">상</button><button data-q="med" data-i18n="qMed">중</button><button data-q="low" data-i18n="qLow">하</button></div>
-    <div class="seg"><button id="hpBtn" data-i18n="hpBars">체력바</button><button id="cbBtn" data-i18n="colorblind">색약</button></div>
-    <div class="seg"><button id="sndBtn">소리 켜짐</button><button id="helpBtn" data-i18n="controls">조작법</button></div>
+    <div class="lbl spec-only">매치</div>
+    <div class="seg spec-only" id="fmtToolSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button></div>
+    <div class="lbl">카메라</div>
+    <div class="seg v" id="camSeg"><button data-c="director">자동 감독</button><button data-c="free">자유</button><button data-c="south">남쪽 추적</button><button data-c="north">북쪽 추적</button></div>
+    <div class="lbl">시야</div>
+    <div class="seg" id="visSeg"><button data-v="all">전체</button><button data-v="0">남</button><button data-v="1">북</button></div>
+    <div class="lbl">화질</div>
+    <div class="seg" id="qSeg"><button data-q="high">상</button><button data-q="med">중</button><button data-q="low">하</button></div>
+    <div class="seg"><button id="hpBtn">체력바</button><button id="cbBtn">색약</button></div>
+    <div class="seg"><button id="sndBtn">소리 켜짐</button><button id="helpBtn">조작법</button></div>
     <div id="fps">– FPS</div>
   </div>
-  <div id="bl" class="panel"><div id="grp"></div><canvas id="minimap"></canvas><div id="qk"><button class="hb" id="armyBtn" data-i18n-title="armyTitle" title="전군 선택 (F2)" data-i18n="army">전군</button><button class="hb" id="idleBtn" data-i18n-title="idleTitle" title="노는 일꾼 (F1)" data-i18n="workers">일꾼</button><button class="hb" id="homeBtn" data-i18n-title="homeTitle" title="본진 (H)" data-i18n="hq">본진</button><button class="hb" id="boxBtn" data-i18n-title="boxTitle" title="터치 범위 선택" data-i18n="box">묶기</button></div></div>
+  <div id="bl" class="panel"><div id="grp"></div><canvas id="minimap"></canvas><div id="qk"><button class="hb" id="armyBtn" title="전군 선택 (F2)">전군</button><button class="hb" id="idleBtn" title="노는 일꾼 (F1)">일꾼</button><button class="hb" id="homeBtn" title="본진 (H)">본진</button><button class="hb" id="boxBtn" title="터치 범위 선택">묶기</button></div></div>
   <div id="bc" class="panel"><div id="selp"></div><div id="cmd"></div></div>
-  <div id="br" class="panel"><div class="lbl"><span data-i18n="battleLog">전투 기록</span> <small data-i18n="clickToJump">(누르면 이동)</small></div><div id="log"></div></div>
-  <div id="tl" class="panel"><div class="tlrow"><button class="hb" id="tlBack" data-i18n-title="back15" title="15초 되감기">⟲ 15s</button><span id="tlCur">0:00</span>
+  <div id="br" class="panel"><div class="lbl">전투 기록 <small>(누르면 이동)</small></div><div id="log"></div></div>
+  <div id="tl" class="panel"><div class="tlrow"><button class="hb" id="tlBack" title="15초 되감기">⟲ 15s</button><span id="tlCur">0:00</span>
     <div id="tlTrack"><div id="tlFur"></div><div id="tlFill"></div><div id="tlMarks"></div><div id="tlHead"></div></div>
-    <span id="tlEnd">0:00</span><button class="hb" id="tlLive" data-i18n-title="liveTitle" title="최신 시점으로">LIVE</button></div></div>
-  <div id="mbar"><button class="hb" id="mTools" data-i18n="tools">도구</button><button class="hb" id="mLog" data-i18n="log">기록</button><button class="hb" id="mCmd" data-i18n="cmd">명령</button></div>
+    <span id="tlEnd">0:00</span><button class="hb" id="tlLive" title="최신 시점으로">LIVE</button></div></div>
+  <div id="mbar"><button class="hb" id="mTools">도구</button><button class="hb" id="mLog">기록</button><button class="hb" id="mCmd">명령</button></div>
   <div id="hint" class="hidden"></div>
   <button id="alertBtn" class="hidden"></button>
-  <div id="help" data-i18n="helpLine">WASD/화살표 이동 · Q/E 회전 · R/F 기울기 · 휠 줌 · 우클릭 드래그 회전 · 가운데 드래그 이동</div>
+  <div id="help">WASD/화살표 이동 · Q/E 회전 · R/F 기울기 · 휠 줌 · 우클릭 드래그 회전 · 가운데 드래그 이동</div>
 </div>
 <div id="toast" class="hidden"></div>
 <div id="padCursor"></div>
 <div id="menu" class="overlay">
   <div class="card">
-    <div class="brand"><span data-i18n="brand">rts테스트</span> <span>BABYLON · PHASE 3</span></div>
-    <div class="sub" data-i18n="sub">광개토 전장 · 실시간 전략 · 관전 중심</div>
-    <div class="sec"><div class="lbl" data-i18n="specSection">관전 (AI 대 AI)</div>
-      <div class="opt"><span data-i18n="format">형식</span> <span class="seg" id="fmtMenuSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button><button data-f="4v4">4:4 Rust</button></span></div>
-      <div class="opt"><span class="dot t0"></span><span data-i18n="southSide">남쪽</span> <span class="seg" id="ai0"><button data-d="easy" data-i18n="easy">쉬움</button><button data-d="normal" data-i18n="normal">보통</button><button data-d="hard" data-i18n="hard">어려움</button></span></div>
-      <div class="opt"><span class="dot t1"></span><span data-i18n="northSide">북쪽</span> <span class="seg" id="ai1"><button data-d="easy" data-i18n="easy">쉬움</button><button data-d="normal" data-i18n="normal">보통</button><button data-d="hard" data-i18n="hard">어려움</button></span></div>
-      <div class="opt"><span data-i18n="seed">시드</span> <input id="seedIn" type="number" value="1000"> <button class="big" id="specBtn" data-i18n="specStart">관전 시작</button></div>
+    <div class="brand">rts테스트 <span>BABYLON · PHASE 3</span></div>
+    <div class="sub">광개토 전장 · 실시간 전략 · 관전 중심</div>
+    <div class="sec"><div class="lbl">관전 (AI 대 AI)</div>
+      <div class="opt">형식 <span class="seg" id="fmtMenuSeg"><button data-f="1v1">1:1</button><button data-f="2v2">2:2</button><button data-f="3v3">3:3</button></span></div>
+      <div class="opt"><span class="dot t0"></span>남쪽 <span class="seg" id="ai0"><button data-d="easy">쉬움</button><button data-d="normal">보통</button><button data-d="hard">어려움</button></span></div>
+      <div class="opt"><span class="dot t1"></span>북쪽 <span class="seg" id="ai1"><button data-d="easy">쉬움</button><button data-d="normal">보통</button><button data-d="hard">어려움</button></span></div>
+      <div class="opt">시드 <input id="seedIn" type="number" value="1000"> <button class="big" id="specBtn">관전 시작</button></div>
     </div>
-    <div class="sec"><div class="lbl" data-i18n="playSection">플레이 (나 대 AI)</div>
-      <div class="opt"><span data-i18n="enemyDiff">적 난이도</span> <span class="seg" id="pd"><button data-d="easy" data-i18n="easy">쉬움</button><button data-d="normal" data-i18n="normal">보통</button><button data-d="hard" data-i18n="hard">어려움</button></span> <button class="big alt" id="playBtn" data-i18n="sortie">출정</button> <button class="big alt" id="play4v4Btn" data-i18n="sortie4v4">4:4 출정 (Rust)</button></div>
-      <div class="hint" data-i18n="playHint">좌클릭 선택 · 드래그 범위 · 우클릭 명령 · Q~C 명령 카드 · Ctrl+1~5 부대 · 터치: 탭 명령, 길게 눌러 공격 이동 · 게임패드 지원</div>
+    <div class="sec"><div class="lbl">플레이 (나 대 AI)</div>
+      <div class="opt">적 난이도 <span class="seg" id="pd"><button data-d="easy">쉬움</button><button data-d="normal">보통</button><button data-d="hard">어려움</button></span> <button class="big alt" id="playBtn">출정</button></div>
+      <div class="hint">좌클릭 선택 · 드래그 범위 · 우클릭 명령 · Q~C 명령 카드 · Ctrl+1~5 부대 · 터치: 탭 명령, 길게 눌러 공격 이동 · 게임패드 지원</div>
     </div>
-    <div class="sec"><div class="lbl" data-i18n="labSection">실험실 (AI 대 AI 일괄 · 백그라운드 작업자)</div>
-      <div class="opt"><span data-i18n="labGames">판 수</span> <input id="labN" type="number" value="10" min="1" max="200"> <span data-i18n="labLimit">제한</span> <input id="labMin" type="number" value="25" min="1" max="60"><span data-i18n="minutes">분</span> <button class="big" id="labBtn" data-i18n="labRun">일괄 실행</button></div>
-      <div id="labBox" class="hidden"><div id="labBar"><div></div></div><div id="labTxt" class="hint"></div><div id="labSum"></div><div class="opt hidden" id="labExp"><button class="hb" id="labCsv" data-i18n="csvExport">CSV 내보내기</button><button class="hb" id="labJson" data-i18n="jsonExport">JSON 내보내기</button></div></div>
-      <div class="hint" data-i18n="labHint">위의 남/북 AI 난이도와 시드로 연속 시드 경기를 돌립니다. 관전 화면은 그대로 움직입니다.</div>
+    <div class="sec"><div class="lbl">실험실 (AI 대 AI 일괄 · 백그라운드 작업자)</div>
+      <div class="opt">판 수 <input id="labN" type="number" value="10" min="1" max="200"> 제한 <input id="labMin" type="number" value="25" min="1" max="60">분 <button class="big" id="labBtn">일괄 실행</button></div>
+      <div id="labBox" class="hidden"><div id="labBar"><div></div></div><div id="labTxt" class="hint"></div><div id="labSum"></div><div class="opt hidden" id="labExp"><button class="hb" id="labCsv">CSV 내보내기</button><button class="hb" id="labJson">JSON 내보내기</button></div></div>
+      <div class="hint">위의 남/북 AI 난이도와 시드로 연속 시드 경기를 돌립니다. 관전 화면은 그대로 움직입니다.</div>
     </div>
-    <div class="foot"><span id="engTag"></span><span><button class="hb" id="menuHelp" data-i18n="controls">조작법</button> <button class="hb" id="closeMenu" data-pad-back data-i18n="closeContinue">닫고 계속 보기</button></span></div>
+    <div class="foot"><span id="engTag"></span><span><button class="hb" id="menuHelp">조작법</button> <button class="hb" id="closeMenu" data-pad-back>닫고 계속 보기</button></span></div>
   </div>
 </div>
-<div id="result" class="overlay hidden"><div class="card"><div class="brand" id="resT"></div><div id="resB"></div><div class="opt"><button class="big" id="resAgain" data-i18n="again">다시</button><button class="hb" id="resMenu" data-i18n="menu">메뉴</button></div></div></div>
-<div id="helpOv" class="overlay hidden"><div class="card"><div class="brand" data-i18n="controls">조작법</div>
-  <div class="hk"><b data-i18n="helpMk">마우스·키보드</b><span data-i18n-html="helpMkBody">좌클릭 선택 · 좌드래그 범위 선택 · 더블클릭 같은 종류 · 우클릭 명령(이동/공격/채집/집결/착륙) · 우드래그 회전 · 휠 줌<br>Q W E / A S D / Z X C 명령 카드 · Ctrl+1~5 부대 지정 · 1~5 불러오기(두 번: 이동) · F1 노는 일꾼 · F2 전군 · H 본진 · Space 경보 위치 · P 일시정지 · 화살표 화면 이동 · Esc 취소/메뉴<br>관전: WASD 이동 · Q/E 회전 · R/F 기울기 · Space 일시정지 · 1~4 속도 · V 시야 · C 카메라</span></div>
-  <div class="hk"><b data-i18n="helpTouch">터치·S펜</b><span data-i18n-html="helpTouchBody">탭 선택 · 유닛 선택 후 탭 = 명령 · 길게 누르기 = 공격 이동 · 빈 땅 드래그 = 화면 이동 · 아군 위 드래그 = 범위 선택 (묶기 버튼: 어디서나) · 두 손가락 = 확대·회전·이동 · 두 손가락 탭 = 취소/선택 해제 · S펜 드래그 = 범위 선택 · 부대 버튼 길게 = 지정</span></div>
-  <div class="hk"><b data-i18n="helpPad">게임패드 (Xbox · PlayStation · Switch Pro)</b><span id="padHelp"></span></div>
-  <div class="opt"><button class="big" id="helpClose" data-pad-back data-i18n="close">닫기</button></div></div></div>
-<div id="loading" class="overlay"><div class="card"><div class="brand" data-i18n="brand">rts테스트</div><div class="sub" id="loadTxt" data-i18n="loading">전장 생성 중…</div></div></div>
+<div id="result" class="overlay hidden"><div class="card"><div class="brand" id="resT"></div><div id="resB"></div><div class="opt"><button class="big" id="resAgain">다시</button><button class="hb" id="resMenu">메뉴</button></div></div></div>
+<div id="helpOv" class="overlay hidden"><div class="card"><div class="brand">조작법</div>
+  <div class="hk"><b>마우스·키보드</b>좌클릭 선택 · 좌드래그 범위 선택 · 더블클릭 같은 종류 · 우클릭 명령(이동/공격/채집/집결/착륙) · 우드래그 회전 · 휠 줌<br>Q W E / A S D / Z X C 명령 카드 · Ctrl+1~5 부대 지정 · 1~5 불러오기(두 번: 이동) · F1 노는 일꾼 · F2 전군 · H 본진 · Space 경보 위치 · P 일시정지 · 화살표 화면 이동 · Esc 취소/메뉴<br>관전: WASD 이동 · Q/E 회전 · R/F 기울기 · Space 일시정지 · 1~4 속도 · V 시야 · C 카메라</div>
+  <div class="hk"><b>터치·S펜</b>탭 선택 · 유닛 선택 후 탭 = 명령 · 길게 누르기 = 공격 이동 · 빈 땅 드래그 = 화면 이동 · 아군 위 드래그 = 범위 선택 (묶기 버튼: 어디서나) · 두 손가락 = 확대·회전·이동 · 두 손가락 탭 = 취소/선택 해제 · S펜 드래그 = 범위 선택 · 부대 버튼 길게 = 지정</div>
+  <div class="hk"><b>게임패드 (Xbox · PlayStation · Switch Pro)</b><span id="padHelp"></span></div>
+  <div class="opt"><button class="big" id="helpClose" data-pad-back>닫기</button></div></div></div>
+<div id="loading" class="overlay"><div class="card"><div class="brand">rts테스트</div><div class="sub" id="loadTxt">전장 생성 중…</div></div></div>
 </body>
 </html>

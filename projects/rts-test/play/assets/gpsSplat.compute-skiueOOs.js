@@ -1,1 +1,0 @@
-export{n as gpsSplatComputeShaderWGSL}from"./splatFileLoader.pure-5Km-iIQM.js";

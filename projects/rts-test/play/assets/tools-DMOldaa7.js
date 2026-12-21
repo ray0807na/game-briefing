@@ -1,1 +1,0 @@
-import{Kn as e}from"./index-0ZWooKQT.js";e();
