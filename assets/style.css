@@ -594,7 +594,7 @@ footer.site-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px
 .stk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .stk-top h2{margin:0;font-size:1.45rem}
 .stk-sym{color:var(--muted);font-size:.9rem;font-weight:600;letter-spacing:.03em}
-.stk-chg{font-size:1.35rem;font-weight:800;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.stk-chg{flex:0 0 auto;font-size:1.35rem;font-weight:800;padding:4px 12px;border-radius:999px;white-space:nowrap}
 .stk-chg.up{color:#ff5d6c;background:rgba(255,93,108,.13)}
 .stk-chg.down{color:#4aa3ff;background:rgba(74,163,255,.13)}
 .up{color:#ff5d6c}.down{color:#4aa3ff}
@@ -899,3 +899,132 @@ html[lang="ja"] .site-header .hdr .brand-t{letter-spacing:.01em}
 @media (min-width:761px) and (max-width:1000px){
   html:not([lang="ja"]) .site-header .hdr .brand-t{display:inline}
 }
+
+/* =====================================================================
+   2026-12-21 UI/UX 패키지 A·B·C·D (UI/UX Bot)
+   ===================================================================== */
+
+/* --- D: 영문·숫자 보조 폰트 Plus Jakarta Sans (SIL OFL 1.1, 자체 호스팅, 가변 굵기) ---
+   unicode-range로 라틴 문자·숫자·문장부호·통화기호에만 적용 → 한글·일본어는 기존 폰트 그대로 */
+@font-face{
+  font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url("fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url("fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+body{font-family:"Plus Jakarta Sans","Pretendard","Noto Sans KR","Gothic A1","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+html[lang="ja"] body{font-family:"Plus Jakarta Sans","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+
+/* --- A: 숫자 고정폭(tabular-nums) --- */
+.stk-price,.stk-chg,.stk-meta,.stk-cap,.stk-strip,.stk-asof,
+.deal-pct,.deal-price,.deal-end,.deal-count,.deal-more-n,.deal-sum,.deal-ev-meta,
+.tl-date,.day-card .date,.event-card .when,.stats b,.hl-body .meta,.hl-meta,.chip b,
+.home-kpi,.bs-badge,.leave-date{font-variant-numeric:tabular-nums}
+
+/* --- A: 주식 상승색 대비 여유 확보 (#ff5d6c → #ff7480) --- */
+.stk-chg.up{color:#ff7480;background:rgba(255,116,128,.13)}
+.up{color:#ff7480}
+
+/* --- A: 카드 서피스 계층 — 상단 1px 은은한 하이라이트 + 아주 옅은 그림자 --- */
+.day-card,.sec-card,.event-card,.hl-card,.hl-item,.stk-card,.deal,.ea-alert,.cat-card,.ea-card,.stats div,.rm{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 1px 2px rgba(0,0,0,.28)}
+.ea-alert.ea-a-free{box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 0 0 1px rgba(82,209,74,.15)}
+
+/* --- C: 미디어 카드 — 절제된 호버 테두리 --- */
+.media-v2 .mv-card{transition:border-color .15s}
+.media-v2 .mv-card:hover{border-color:rgba(82,209,74,.5)}
+
+/* --- B: 홈 브랜드 스트립 (래스터 히어로 대체, HTML 텍스트 + CSS 배경 + SVG 마크) --- */
+.brand-strip{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin:14px 0 10px;padding:24px 30px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);background-color:#0d130f;
+  background-image:
+    radial-gradient(120% 140% at 88% 20%,rgba(82,209,74,.20),rgba(82,209,74,.06) 38%,transparent 64%),
+    radial-gradient(80% 120% at 0% 100%,rgba(108,196,255,.07),transparent 60%),
+    linear-gradient(135deg,#101711,#0b0f0c)}
+.brand-strip::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(90% 120% at 80% 30%,#000 20%,transparent 80%);mask-image:radial-gradient(90% 120% at 80% 30%,#000 20%,transparent 80%)}
+.brand-strip>*{position:relative;z-index:1}
+.bs-copy{min-width:0}
+.bs-badge{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 9px;border-radius:999px;
+  border:1px solid rgba(82,209,74,.45);background:rgba(82,209,74,.10);color:#bff0bb;
+  font-size:.76rem;font-weight:700;letter-spacing:.08em}
+.bs-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.bs-title{margin:12px 0 4px;font-size:clamp(1.55rem,3.2vw,2.25rem);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.bs-sub{margin:0;color:var(--muted);font-size:.98rem;line-height:1.6;max-width:62ch}
+.bs-mark{flex:0 0 auto;display:grid;place-items:center;width:112px;height:112px;border-radius:22px;
+  border:1px solid rgba(82,209,74,.22);background:rgba(11,15,12,.45)}
+.bs-mark svg{width:76px;height:76px}
+@media (max-width:640px){
+  .brand-strip{padding:18px 18px 18px;gap:12px}
+  .bs-mark{width:64px;height:64px;border-radius:14px}
+  .bs-mark svg{width:44px;height:44px}
+  .bs-sub{font-size:.92rem}
+}
+/* 좁은 화면에서도 마크 유지 (모바일 스트립 높이가 충분함) */
+
+/* --- C: 홈 핵심 수치 한 줄 띠 --- */
+.home-kpi{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px}
+.home-kpi a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:.88rem;font-weight:600}
+.home-kpi a b{color:var(--text);font-weight:800}
+.home-kpi a:hover{border-color:rgba(82,209,74,.55);color:var(--text);text-decoration:none}
+
+/* --- C: 주식 요약 스트립 --- */
+.stk-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin:6px -4px 10px;padding:4px}
+.stk-strip::-webkit-scrollbar{display:none}
+.stk-strip.scroll-more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+.stk-strip.scroll-back{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px);mask-image:linear-gradient(to right,transparent,#000 32px)}
+.stk-strip.scroll-more.scroll-back{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 44px),transparent)}
+.stk-strip-i{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);color:var(--text);white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:border-color .15s}
+.stk-strip-i:hover{border-color:rgba(82,209,74,.55);text-decoration:none}
+.stk-strip-t{font-weight:800;font-size:.9rem;letter-spacing:.03em}
+.stk-strip-p{font-weight:700;font-size:.95rem}
+.stk-strip-c{font-weight:800;font-size:.86rem}
+.stk-card{scroll-margin-top:76px}
+
+/* --- C: 할인 요약 칩 스트립 --- */
+.deal-sum{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:2px -4px 8px;padding:4px}
+.deal-sum::-webkit-scrollbar{display:none}
+.deal-sum.scroll-more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+.deal-sum.scroll-back{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px);mask-image:linear-gradient(to right,transparent,#000 32px)}
+.deal-sum.scroll-more.scroll-back{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 44px),transparent)}
+.deal-sum-i{flex:0 0 auto;display:inline-flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:7px 14px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);color:var(--text);white-space:nowrap;line-height:1.35;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:border-color .15s}
+.deal-sum-i:hover{border-color:rgba(242,193,78,.55);text-decoration:none}
+.deal-sum-n{font-weight:700;font-size:.92rem}
+.deal-sum-n b{color:var(--muted);font-weight:700;margin-left:2px}
+.deal-sum-max{font-size:.8rem;font-weight:700;color:#ffd97a}
+.deal-sum-soon{font-size:.78rem;font-weight:700;color:#ffb38a}
+
+/* --- C: 할인율 배지 — 브랜드 초록과 분리, amber/gold 구간별 강도 --- */
+.deal-pct{background:rgba(242,193,78,.12);color:#f2c14e;border:1px solid rgba(242,193,78,.40)}
+.deal-pct.d50{background:rgba(242,193,78,.22);color:#ffd97a;border-color:rgba(255,217,122,.50)}
+.deal-pct.d75{background:#e8a33d;color:#241700;border-color:transparent}
+.deal-pct.d90{background:#ffd166;color:#2a1d00;border-color:transparent}
+.deal-pct.free{background:#ffd54a;color:#2a1d00;border-color:transparent}
+
+/* --- A: 동작 줄이기 설정 존중 --- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .sec-card:hover{transform:none}
+}
+
+/* --- 2026-12-21 v2: 할인 요약 1줄 메타 + 활성 탭 카운트 대비 --- */
+.deal-meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 6px;color:var(--muted);font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.deal-meta-line b{color:var(--text);font-weight:800}
+.deal-meta-max{color:#ffd97a;font-weight:700}
+.deal-meta-soon,.deal-meta-soon b{color:#ffb38a;font-weight:700}
+.deal-meta-sep{opacity:.6}
+.chip.active b,.chip.active .deal-more-n{color:#06210a}

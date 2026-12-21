@@ -509,7 +509,7 @@ UEFI 전용이 됩니다. 확인: Win+R → msinfo32 → 'BIOS 모드'가 '레�
 </script>
 <script>
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.tabbar, .quick'));
+  var els=[].slice.call(document.querySelectorAll('.tabbar, .quick, .stk-strip, .deal-sum'));
   function upd(el){
     var more=el.scrollWidth-el.clientWidth>4;
     el.classList.toggle('scroll-more',more&&el.scrollLeft+el.clientWidth<el.scrollWidth-4);
