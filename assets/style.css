@@ -1052,3 +1052,28 @@ html[lang="ja"] body{font-family:"Plus Jakarta Sans","Hiragino Kaku Gothic ProN"
 .ed-bullets{margin-top:4px;gap:2px}
 .ed-bullets li{font-size:.84rem;font-weight:500;color:var(--muted)}
 @media (max-width:640px){.latest-bullets li{font-size:.92rem}}
+
+/* 2026-12-22 fix: 코드 블록 안전장치 — 실제 <pre>가 나와도 페이지 전체가 좌우로 밀리지 않게 */
+.content pre{max-width:100%;overflow-x:auto;padding:12px 14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:.86rem;line-height:1.6;-webkit-overflow-scrolling:touch}
+.content pre code{background:none;padding:0;font-size:inherit}
+/* 2026-12-22 fix: 모바일 '일정 한눈에' 표 — min-width 해제, 화면 폭 안에 줄바꿈 */
+@media (max-width:640px){
+  .content table{min-width:0;width:100%;font-size:.92rem;table-layout:auto}
+  .content th,.content td{padding:9px 10px;overflow-wrap:anywhere;word-break:normal}
+  .content th{white-space:normal}
+  .content td:first-child{white-space:normal;width:34%}
+}
+/* 2026-12-22 fix: 섹션 헤더 링크('ブリーフィング一覧 →' 등)가 아래 줄로 떨어지지 않게 — 제목 쪽만 줄바꿈, 단어 중간 분리 방지 */
+.section-title{flex-wrap:nowrap}
+.section-title>a{white-space:nowrap;flex:0 0 auto}
+.section-title,.section-title small{overflow-wrap:normal;word-break:keep-all}
+@supports (word-break:auto-phrase){html[lang="ja"] .section-title,html[lang="ja"] .section-title small{word-break:auto-phrase}}
+@media (max-width:340px){.section-title{flex-wrap:wrap}.section-title>a{white-space:normal}}
+@media (max-width:400px){
+  html[lang="ja"] .section-title{font-size:1.15rem}
+  html[lang="ja"] .section-title>a{font-size:.84rem}
+}
+@media (max-width:380px){
+  html[lang="ja"] .section-title{font-size:1rem;gap:8px}
+  html[lang="ja"] .section-title>a{font-size:.8rem}
+}
