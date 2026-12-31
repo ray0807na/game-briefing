@@ -282,6 +282,7 @@
  .g27-video-heading h2{font-size:.94rem}
  .g27-video-external{min-height:44px}
 }
+@media(max-width:1199.98px){.g27-video-external{min-height:44px;box-sizing:border-box}}
 </style><div class="recap g27" data-lang="ko"><header class="recap-hero g27-hero">
 <span class="recap-eyebrow">2027 SPECIAL</span>
 <h1>2027 기대작, 게임과 영화</h1>
@@ -2863,6 +2864,7 @@
     });
   }
   function open(a,id){
+    if(document.querySelector('#g27-sidebar.is-open'))document.querySelector('#g27-sidebar .g27-sheet-close').click();
     if(isOpen)close();
     opener=a;isOpen=true;
     var card=a.closest('.g27-card'),nameEl=card&&card.querySelector('h3');
