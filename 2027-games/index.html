@@ -260,6 +260,28 @@
  .g27 .g27-scope-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .g27 .g27-scope-tab{padding:4px 6px;font-size:.82rem;white-space:nowrap;min-width:0}
 }
+.g27-video-overlay{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.82);backdrop-filter:blur(4px);overflow:auto;box-sizing:border-box}
+.g27-video-overlay[hidden]{display:none!important}
+.g27-video-dialog{box-sizing:border-box;width:min(1000px,100%,calc((100vh - 190px)*16/9 + 28px));width:min(1000px,100%,max(280px,calc((100dvh - 190px)*16/9 + 28px)));max-height:100%;overflow:auto;padding:14px;background:var(--bg2,#121316);color:var(--text,#f3f4f6);border:1px solid var(--line,#272a31);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.65)}
+.g27-video-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 12px}
+.g27-video-heading{min-width:0;flex:1}
+.g27-video-heading .g27-video-game{margin:0 0 3px;color:var(--muted,#9ca3af);font-size:.8rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g27-video-heading h2{margin:0;font-size:1.05rem;line-height:1.4;font-weight:700;color:var(--text,#f3f4f6);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.g27-video-close{appearance:none;box-sizing:border-box;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line,#272a31);border-radius:10px;background:var(--card2,#1d2026);color:var(--text,#f3f4f6);font-size:1.2rem;line-height:1;cursor:pointer}
+.g27-video-close:hover{background:#2a2d34}
+.g27-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.g27-video-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.g27-video-footer{display:flex;justify-content:flex-end;margin-top:6px}
+.g27-video-external{display:inline-flex;align-items:center;min-height:36px;padding:4px 2px;color:var(--muted,#9ca3af);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}
+.g27-video-external:hover{color:var(--text,#f3f4f6)}
+.g27-video-dialog :focus-visible{outline:2px solid var(--text,#f3f4f6);outline-offset:2px}
+@media(max-width:760px){
+ .g27-video-overlay{padding:8px}
+ .g27-video-dialog{width:100%;max-width:100%;padding:10px;border-radius:12px}
+ .g27-video-head{gap:8px;margin-bottom:10px}
+ .g27-video-heading h2{font-size:.94rem}
+ .g27-video-external{min-height:44px}
+}
 </style><div class="recap g27" data-lang="ko"><header class="recap-hero g27-hero">
 <span class="recap-eyebrow">2027 SPECIAL</span>
 <h1>2027 기대작, 게임과 영화</h1>
@@ -2778,6 +2800,128 @@
   setView(fromURL(),false);
 })();
 </script>
+<script>
+(function(){
+  var root=document.querySelector('.g27');if(!root)return;
+  var lang=root.dataset.lang||'ko';
+  var labels={
+    ko:{close:'영상 닫기',youtube:'YouTube에서 보기',video:'영상'},
+    en:{close:'Close video',youtube:'Watch on YouTube',video:'Video'},
+    ja:{close:'動画を閉じる',youtube:'YouTubeで見る',video:'動画'}
+  };
+  var t=labels[lang]||labels.ko;
+  var overlay=document.createElement('div');
+  overlay.className='g27-video-overlay';overlay.id='g27-video-overlay';overlay.hidden=true;
+  overlay.innerHTML='<div class="g27-video-dialog" role="dialog" aria-modal="true" aria-labelledby="g27-video-title">'+
+    '<div class="g27-video-head"><div class="g27-video-heading"><p class="g27-video-game"></p><h2 id="g27-video-title"></h2></div>'+
+    '<button type="button" class="g27-video-close"><span aria-hidden="true">✕</span></button></div>'+
+    '<div class="g27-video-frame"></div>'+
+    '<div class="g27-video-footer"><a class="g27-video-external" target="_blank" rel="noopener noreferrer"></a></div></div>';
+  document.body.appendChild(overlay);
+  var dialog=overlay.querySelector('[role="dialog"]'),closeBtn=overlay.querySelector('.g27-video-close');
+  var heading=overlay.querySelector('#g27-video-title'),game=overlay.querySelector('.g27-video-game');
+  var frame=overlay.querySelector('.g27-video-frame'),external=overlay.querySelector('.g27-video-external');
+  closeBtn.setAttribute('aria-label',t.close);closeBtn.title=t.close;
+  external.textContent=t.youtube+' ↗';
+  var opener=null,isOpen=false,inertState=[],saved=null,downOnBackdrop=false;
+
+  function videoId(href){
+    try{
+      var u=new URL(href,location.href),h=u.hostname.toLowerCase().replace(/^(www|m)\./,''),id='';
+      if(h==='youtu.be')id=u.pathname.split('/')[1]||'';
+      else if(h==='youtube.com'||h==='youtube-nocookie.com'){
+        if(u.pathname==='/watch'||u.pathname==='/watch/')id=u.searchParams.get('v')||'';
+        else{var m=u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/);if(m)id=m[1];}
+      }
+      return /^[A-Za-z0-9_-]{11}$/.test(id)?id:'';
+    }catch(e){return '';}
+  }
+  function linkFor(target){
+    var a=target&&target.closest?target.closest('a[href]'):null;
+    if(!a||!root.contains(a))return null;
+    if(!a.closest('.g27-video')&&!a.closest('.g27-card'))return null;
+    return videoId(a.href)?a:null;
+  }
+  [].slice.call(root.querySelectorAll('a[href]')).forEach(function(a){
+    if(linkFor(a)){a.setAttribute('aria-haspopup','dialog');}
+  });
+
+  function focusables(){
+    return [].slice.call(dialog.querySelectorAll('button,a[href],iframe,[tabindex]:not([tabindex="-1"])')).filter(function(el){
+      return !el.disabled&&el.getClientRects().length>0;
+    });
+  }
+  function open(a,id){
+    if(isOpen)close();
+    opener=a;isOpen=true;
+    var card=a.closest('.g27-card'),nameEl=card&&card.querySelector('h3');
+    var name=nameEl?nameEl.textContent.trim():'';
+    var title=a.getAttribute('title')||name||t.video;
+    heading.textContent=title;
+    game.textContent=name&&name!==title?name:'';
+    game.hidden=!game.textContent;
+    external.href=a.href;
+    var iframe=document.createElement('iframe');
+    iframe.title=title;
+    iframe.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+    iframe.setAttribute('allowfullscreen','');
+    iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1';
+    frame.appendChild(iframe);
+
+    var html=document.documentElement,body=document.body;
+    saved={htmlOverflow:html.style.overflow,bodyOverflow:body.style.overflow,bodyPadding:body.style.paddingRight};
+    var gap=window.innerWidth-html.clientWidth;
+    html.style.overflow='hidden';body.style.overflow='hidden';
+    if(gap>0)body.style.paddingRight=(parseFloat(getComputedStyle(body).paddingRight)||0)+gap+'px';
+    inertState=[].slice.call(body.children).filter(function(el){return el!==overlay&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE';}).map(function(el){
+      var old=el.inert;el.inert=true;return {el:el,old:old};
+    });
+    overlay.hidden=false;
+    closeBtn.focus({preventScroll:true});
+  }
+  function close(){
+    if(!isOpen)return;
+    isOpen=false;
+    while(frame.firstChild)frame.removeChild(frame.firstChild);
+    overlay.hidden=true;
+    inertState.forEach(function(s){s.el.inert=s.old;});inertState=[];
+    if(saved){
+      document.documentElement.style.overflow=saved.htmlOverflow;
+      document.body.style.overflow=saved.bodyOverflow;
+      document.body.style.paddingRight=saved.bodyPadding;
+      saved=null;
+    }
+    var back=opener;opener=null;
+    if(back&&back.isConnected)back.focus({preventScroll:true});
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    var a=linkFor(e.target);if(!a)return;
+    e.preventDefault();open(a,videoId(a.href));
+  });
+  closeBtn.addEventListener('click',close);
+  overlay.addEventListener('pointerdown',function(e){downOnBackdrop=e.target===overlay;});
+  overlay.addEventListener('click',function(e){
+    if(e.target===overlay&&downOnBackdrop)close();
+    downOnBackdrop=false;
+  });
+  document.addEventListener('keydown',function(e){
+    if(!isOpen)return;
+    if(e.key==='Escape'||e.key==='Esc'){
+      e.preventDefault();e.stopPropagation();close();return;
+    }
+    if(e.key==='Tab'){
+      var fs=focusables(),first=fs[0],last=fs[fs.length-1];
+      if(!dialog.contains(document.activeElement)){e.preventDefault();first.focus();}
+      else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  },true);
+  document.addEventListener('focusin',function(e){
+    if(isOpen&&!dialog.contains(e.target))closeBtn.focus({preventScroll:true});
+  });
+})();</script>
 </main>
 <footer class="site-footer"><div class="wrap">
   테크·게임 레이더 · 오전판 09:00 · 오후판 17:00 (KST)<br>🟡루머 표시는 공식 확인이 없는 소식입니다. 모든 항목에 원문 출처 링크를 답니다.
